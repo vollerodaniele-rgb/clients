@@ -21,6 +21,7 @@ const SHEETS = [
   // the clients, though in the page they are not neighbours.
   { id: "clients", name: "Clients", parts: ["clients", "clients-add"] },
   { id: "calendar", name: "Calendar" },
+  { id: "gear", name: "Gear" },
   { id: "money", name: "Money" },
   { id: "proposals", name: "Proposals" },
   { id: "agenda", name: "Agenda" },
