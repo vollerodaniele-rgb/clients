@@ -2531,7 +2531,7 @@ body.reels-only .pt-brand { flex: 1; text-align: center; }
 }
 .via-row { display: flex; gap: 0.5rem; }
 .via-btn {
-  flex: 1; display: grid; gap: 0.1rem; justify-items: center; padding: 0.8rem 0.6rem; cursor: pointer;
+  flex: 1; display: grid; gap: 0.1rem; justify-items: center; align-content: center; padding: 0.8rem 0.6rem; cursor: pointer;
   font: inherit; font-size: 0.95rem; color: var(--dim);
   background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 14px;
 }
