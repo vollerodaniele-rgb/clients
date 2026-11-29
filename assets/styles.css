@@ -2510,14 +2510,14 @@ body.reels-only .pt-brand { flex: 1; text-align: center; }
   color: var(--dim); background: none; border: 1px solid var(--line);
 }
 .gear-kit.on { background: var(--text); color: #000; border-color: var(--text); }
-#sheet-gear select {
+#sheet-gear select, #hrs-tz {
   -webkit-appearance: none; appearance: none; width: 100%; min-height: 2.7rem; padding: 0.6rem 2.2rem 0.6rem 0.9rem;
   color: var(--text); background-color: #0B0B0B; font: inherit; font-size: 0.95rem;
   border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position: calc(100% - 1.1rem) 52%, calc(100% - 0.8rem) 52%; background-size: 0.3rem 0.3rem; background-repeat: no-repeat;
 }
-#sheet-gear select option, #sheet-gear select optgroup { background: #0B0B0B; color: #F2F2F2; }
+#sheet-gear select option, #sheet-gear select optgroup, #hrs-tz option { background: #0B0B0B; color: #F2F2F2; }
 #sheet-gear textarea { resize: vertical; }
 
 /* ============ CALL: PHONE OR VIDEO ============ */

@@ -13,6 +13,14 @@ const RELAY = "https://kresha-idea-box.vollerodaniele.workers.dev";
 const $ = (id) => document.getElementById(id);
 let picked = null;
 
+/* The studio's hours can be in another zone (he works from abroad part
+   of the year). The relay says which; every time on this page is shown
+   in the visitor's own zone, and the original is what gets booked. */
+const HERE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+const CALL_INFO = fetch(RELAY + "/call/video", { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : {}))
+  .catch(() => ({}));
+
 document.addEventListener("DOMContentLoaded", () => {
   // wired once, here. Wiring it at the top of the file as well is how
   // one press becomes two bookings.
@@ -93,6 +101,9 @@ async function load() {
     }
 
     const data = await res.json();
+    const info = await CALL_INFO;
+    const there = info.tz || "Europe/Brussels";
+    toVisitor(data, there);
 
     if (data.name) {
       $("title").textContent = data.name + ", pick a time";
@@ -144,6 +155,13 @@ async function load() {
 
     $("intro").textContent = data.note ||
       `Pick a time that suits you. ${data.minutes} minutes, no pitch.`;
+    if (data.shifted) {
+      const zone = document.createElement("p");
+      zone.className = "pick-lede";
+      zone.style.fontSize = "0.85rem";
+      zone.textContent = "Times are shown in your own time (" + zoneName(HERE) + ").";
+      $("intro").after(zone);
+    }
 
     if (data.mode === "hours") drawCalendar(data.slots);
     else draw(data.slots);
@@ -351,8 +369,9 @@ async function book() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        date: picked.date,
-        time: picked.time,
+        date: (picked.src || picked).date,
+        time: (picked.src || picked).time,
+        guestTz: HERE,
         name,
         email,
         phone: via === "phone" ? phone : "",
@@ -391,7 +410,7 @@ async function move(msg, btn) {
     const res = await fetch(`${RELAY}/call/move`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ m: MOVING, date: picked.date, time: picked.time })
+      body: JSON.stringify({ m: MOVING, date: (picked.src || picked).date, time: (picked.src || picked).time, guestTz: HERE })
     });
 
     if (res.status === 409) {
@@ -467,9 +486,7 @@ function esc(s) {
    and the page only ever learns that, never a link itself. */
 (async function offerVideo() {
   try {
-    const res = await fetch(RELAY + "/call/video", { cache: "no-store" });
-    if (!res.ok) return;
-    const v = await res.json();
+    const v = await CALL_INFO;
     if (!v.on) return;
     const name = document.getElementById("via-name");
     if (name && v.name) name.textContent = v.name;
@@ -495,3 +512,48 @@ document.addEventListener("click", (e) => {
   const msg = document.getElementById("msg");
   if (msg) msg.textContent = "";
 });
+
+
+/* ============ TIME ZONES ============ */
+/* A wall clock time in one zone, as the same instant in another. */
+function zoneOffset(ts, tz) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz, hour12: false, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  }).formatToParts(new Date(ts));
+  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
+  const hour = p.hour === "24" ? 0 : Number(p.hour);
+  return (Date.UTC(+p.year, +p.month - 1, +p.day, hour, +p.minute, +p.second) - ts) / 60000;
+}
+
+function shiftZone(date, time, from, to) {
+  const [y, m, d] = date.split("-").map(Number);
+  const [hh, mm] = time.split(":").map(Number);
+  const wall = Date.UTC(y, m - 1, d, hh, mm);
+  let ts = wall - zoneOffset(wall, from) * 60000;
+  ts = wall - zoneOffset(ts, from) * 60000;
+  const f = new Intl.DateTimeFormat("en-CA", {
+    timeZone: to, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(ts));
+  const g = (t) => (f.find((x) => x.type === t) || {}).value;
+  return { date: g("year") + "-" + g("month") + "-" + g("day"), time: g("hour") + ":" + g("minute") };
+}
+
+/* Every slot (and an existing booking) becomes the visitor's own time,
+   keeping the original under .src for booking. Nothing changes when
+   both sides are in the same zone. */
+function toVisitor(data, there) {
+  if (!HERE || HERE === there) return;
+  try {
+    data.slots = (data.slots || []).map((s) => ({ ...shiftZone(s.date, s.time, there, HERE), src: { date: s.date, time: s.time } }))
+      .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    if (data.booked && data.booked.date) data.booked = { ...data.booked, ...shiftZone(data.booked.date, data.booked.time, there, HERE) };
+    data.shifted = true;
+  } catch (err) {
+    console.error("could not convert the times:", err);
+  }
+}
+
+function zoneName(tz) {
+  return String(tz || "").split("/").pop().replace(/_/g, " ");
+}

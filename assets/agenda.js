@@ -1184,7 +1184,10 @@ async function drawHours() {
     if (res.ok) hours = (await res.json()).hours;
   } catch { /* the editor below still works, it just starts empty */ }
 
-  const h = hours || { on: false, days: [1, 2, 3, 4, 5], from: "10:00", to: "18:00", minutes: 30, notice: 12, ahead: 21, note: "" };
+  const h = hours || { on: false, days: [1, 2, 3, 4, 5], from: "10:00", to: "18:00", minutes: 30, notice: 12, ahead: 21, note: "", tz: "Europe/Brussels" };
+  // the zone his hours are in; visitors always see their own time
+  const zones = [["Europe/Brussels", "Brussels"], ["Europe/London", "London"], ["America/New_York", "New York"],
+    ["America/Chicago", "Chicago"], ["America/Denver", "Denver"], ["America/Los_Angeles", "Los Angeles"]];
 
   wrap.innerHTML = `
     <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:600">
@@ -1192,10 +1195,14 @@ async function drawHours() {
     </h3>
     <p class="how" style="margin:0.4rem 0 0.8rem">
       Say when you are willing to be rung and they pick a day and an hour themselves.
-      While this is on it replaces the fixed times below.
+      While this is on it replaces the fixed times below. From and until are in the time
+      zone you pick; everyone booking sees the times in their own zone.
     </p>
 
     <div class="row">
+      <label class="field" style="min-width:9rem"><span>Time zone</span>
+        <select id="hrs-tz">${zones.map(([v, n]) => `<option value="${v}"${(h.tz || "Europe/Brussels") === v ? " selected" : ""}>${n}</option>`).join("")}</select>
+      </label>
       <label class="field" style="min-width:7rem"><span>From</span>
         <input id="hrs-from" type="time" value="${escHtml(h.from)}">
       </label>
@@ -1258,7 +1265,8 @@ async function drawHours() {
       minutes: Number($("hrs-minutes").value) || 30,
       notice: Number($("hrs-notice").value) || 0,
       ahead: Number($("hrs-ahead").value) || 21,
-      note: $("hrs-note").value.trim()
+      note: $("hrs-note").value.trim(),
+      tz: $("hrs-tz").value
     };
 
     if (on && !body.days.length) { say("hrs-msg", "Pick at least one day."); return; }
