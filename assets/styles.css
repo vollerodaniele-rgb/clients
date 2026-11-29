@@ -2519,3 +2519,29 @@ body.reels-only .pt-brand { flex: 1; text-align: center; }
 }
 #sheet-gear select option, #sheet-gear select optgroup { background: #0B0B0B; color: #F2F2F2; }
 #sheet-gear textarea { resize: vertical; }
+
+/* ============ CALL: PHONE OR VIDEO ============ */
+.via { margin-top: 0.8rem; display: grid; gap: 0.35rem; }
+.via-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.via-row { display: flex; gap: 0.5rem; }
+.via-btn {
+  flex: 1; display: grid; gap: 0.1rem; justify-items: center; padding: 0.8rem 0.6rem; cursor: pointer;
+  font: inherit; font-size: 0.95rem; color: var(--dim);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 14px;
+}
+.via-btn small { font-size: 0.7rem; opacity: 0.7; }
+.via-btn[aria-checked="true"] { color: #000; background: var(--text); border-color: var(--text); }
+.via-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.meet-panel {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; padding: 0.8rem 1rem;
+  border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+}
+.meet-what { flex: 1; min-width: 12rem; display: grid; gap: 0.15rem; }
+.meet-what .muted { font-size: 0.82rem; }

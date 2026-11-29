@@ -19,7 +19,7 @@
       here.parentNode.insertBefore(css, here);
       // lock.js after dashboard.js, which is where the key name and the
       // unlock switch live, and before sheets.js, which is what it holds
-      ["dashboard.js", "lock.js", "proposals.js", "ideas.js", "boxes.js", "transfers.js", "agenda.js", "calendar.js", "people.js", "usage.js", "links.js", "gear.js", "sheets.js", "drop.js"].forEach(function (file) {
+      ["dashboard.js", "lock.js", "proposals.js", "ideas.js", "boxes.js", "transfers.js", "agenda.js", "calendar.js", "people.js", "usage.js", "links.js", "gear.js", "meet.js", "sheets.js", "drop.js"].forEach(function (file) {
         var js = document.createElement("script");
         js.src = "../assets/" + file + "?t=" + stamp;
         js.async = false;
@@ -584,6 +584,10 @@
         Every shoot and every booked call, in order. Shoots come from each client's
         portal, calls from the times you are offering.
       </p>
+      <div class="meet-panel" id="meet-panel" hidden>
+        <div class="meet-what"><b>Video calls</b><span class="muted" id="meet-state">Checking Google...</span></div>
+        <button class="btn-mini" id="meet-go" type="button" hidden>Connect Google</button>
+      </div>
       <div id="agenda-list"><p class="muted" style="font-size:0.9rem">Loading...</p></div>
       <div id="agenda-past" style="margin-top:1.1rem"></div>
 

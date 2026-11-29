@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Noir au Noir, production company">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Noir au Noir is a production company filming for fashion, brands and restaurants. Book a twenty minute call, no pitch.">
-  <link rel="stylesheet" href="../assets/styles.css?v=2026-09-17c">
+  <link rel="stylesheet" href="../assets/styles.css?v=2026-11-29">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
@@ -60,7 +60,14 @@
       <label class="field" style="margin-top:0.8rem"><span>Your email</span>
         <input id="mail" type="email" maxlength="120" placeholder="So I can confirm it">
       </label>
-      <label class="field" style="margin-top:0.8rem"><span>Your phone</span>
+      <div class="via" id="via-wrap" role="radiogroup" aria-label="How we talk">
+        <span class="via-label">How we talk</span>
+        <div class="via-row">
+          <button type="button" class="via-btn" role="radio" aria-checked="true" data-via="phone">Phone call</button>
+          <button type="button" class="via-btn" role="radio" aria-checked="false" data-via="video">Video call<small>Google Meet</small></button>
+        </div>
+      </div>
+      <label class="field" id="phone-wrap" style="margin-top:0.8rem"><span>Your phone</span>
         <input id="phone" type="tel" maxlength="30" placeholder="The number I should call">
       </label>
       <label class="field" style="margin-top:0.8rem"><span>Anything I should know (optional)</span>
@@ -72,7 +79,7 @@
       </div>
       <p class="form-msg" id="msg" role="status" style="margin-top:0.8rem"></p>
       <!-- said where the details are given, since they are now kept in the contacts list -->
-      <p class="privacy-line" style="margin-top:0.8rem;font-size:0.78rem;line-height:1.55;color:rgba(242,242,242,0.45);">We keep your name, number and email only to get back to you, and delete them whenever you <a href="mailto:info@noiraunoir.com" style="color:rgba(242,242,242,0.6);text-decoration:underline;">ask</a>.</p>
+      <p class="privacy-line" style="margin-top:0.8rem;font-size:0.78rem;line-height:1.55;color:rgba(242,242,242,0.45);">We keep your name, email and number (if you give one) only to get back to you, and delete them whenever you <a href="mailto:info@noiraunoir.com" style="color:rgba(242,242,242,0.6);text-decoration:underline;">ask</a>.</p>
     </div>
   </main>
 
@@ -81,6 +88,6 @@
     <p class="muted">Production company &middot; <a href="mailto:info@noiraunoir.com">info@noiraunoir.com</a></p>
   </footer>
 
-  <script src="../assets/call.js?v=2026-10-06"></script>
+  <script src="../assets/call.js?v=2026-11-29"></script>
 </body>
 </html>

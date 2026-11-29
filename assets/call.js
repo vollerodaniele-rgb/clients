@@ -117,6 +117,8 @@ async function load() {
         const f = $(id);
         if (f && f.closest("label")) f.closest("label").hidden = true;
       }
+      const via = document.getElementById("via-wrap");
+      if (via) via.hidden = true;
       $("book").textContent = "Move it";
 
       if (data.mode === "hours") drawCalendar(data.slots);
@@ -333,8 +335,9 @@ async function book() {
     return;
   }
 
+  const via = chosenVia();
   const phone = $("phone").value.trim();
-  if (!/^[+(\d][\d\s()./-]{5,}$/.test(phone)) {
+  if (via === "phone" && !/^[+(\d][\d\s()./-]{5,}$/.test(phone)) {
     msg.textContent = "Please add a number I can call you on.";
     $("phone").focus();
     return;
@@ -352,7 +355,8 @@ async function book() {
         time: picked.time,
         name,
         email,
-        phone,
+        phone: via === "phone" ? phone : "",
+        via,
         note: $("about").value.trim(),
         invite: INVITE,
         ref: sentBy(),
@@ -369,7 +373,7 @@ async function book() {
     }
     if (!res.ok) throw new Error(String(res.status));
 
-    done(name, email, phone);
+    done(name, email, via === "phone" ? phone : "");
   } catch (err) {
     console.error("booking failed:", err);
     msg.textContent = "Could not book that. Try again in a minute.";
@@ -421,7 +425,9 @@ function done(name, email, phoneUsed) {
     <h1 class="transfer-title">We are on.</h1>
     <p class="transfer-note">
       ${esc(longDate(picked.date))} at ${esc(picked.time)}. A confirmation is on its way to
-      ${esc(email)}, with a calendar invitation. I will call you on ${esc(phoneUsed)}.
+      ${esc(email)}, with a calendar invitation. ${phoneUsed
+        ? "I will call you on " + esc(phoneUsed) + "."
+        : "It is a Google Meet: the link is in that email, and it opens in the browser, nothing to install."}
     </p>
     <p class="transfer-expiry">Something come up? Reply to that email and we will move it.</p>
   `;
@@ -455,3 +461,22 @@ function esc(s) {
   div.textContent = s == null ? "" : String(s);
   return div.innerHTML;
 }
+
+
+/* Phone or video. Phone is the default because it is what most people
+   picked before there was a choice; video hides the number, which a
+   Meet does not need. */
+function chosenVia() {
+  const on = document.querySelector('.via-btn[aria-checked="true"]');
+  return on && on.dataset.via === "video" ? "video" : "phone";
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest(".via-btn");
+  if (!btn) return;
+  for (const b of document.querySelectorAll(".via-btn")) b.setAttribute("aria-checked", String(b === btn));
+  const wrap = document.getElementById("phone-wrap");
+  if (wrap) wrap.hidden = btn.dataset.via === "video";
+  const msg = document.getElementById("msg");
+  if (msg) msg.textContent = "";
+});

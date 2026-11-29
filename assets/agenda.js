@@ -938,6 +938,8 @@ async function bookedCalls() {
       what: b.minutes + " minute call",
       where: b.email,
       phone: b.phone || "",
+      via: b.via || "phone",
+      meet: /^https:\/\/meet\.google\.com\//.test(b.meet || "") ? b.meet : "",
       note: b.note || "",
       id: b.id,
       email: b.email || "",
@@ -1020,13 +1022,18 @@ function agendaRow(e, past) {
   left.innerHTML = `
     <p style="font-size:0.95rem">
       <b>${escHtml(whenLine(e.date, e.time))}</b>
-      <span class="muted" style="font-size:0.8rem">&middot; ${e.kind === "call" ? "Call" : "Shoot"}</span>
+      <span class="muted" style="font-size:0.8rem">&middot; ${e.kind === "call" ? (e.via === "video" ? "Video call" : "Call") : "Shoot"}</span>
     </p>
     <p style="font-size:0.92rem;margin-top:0.2rem">${escHtml(e.who)}${e.what ? " &middot; " + escHtml(e.what) : ""}</p>
     ${e.where ? `<p class="muted" style="font-size:0.8rem;margin-top:0.2rem">${escHtml(e.where)}</p>` : ""}
     ${e.phone
       // tappable, because on a phone this is the whole point of the row
       ? `<p style="font-size:0.9rem;margin-top:0.2rem"><a href="tel:${escHtml(e.phone.replace(/[^\d+]/g, ""))}" style="color:var(--text)">${escHtml(e.phone)}</a></p>`
+      : ""}
+    ${e.kind === "call" && e.via === "video"
+      ? (e.meet
+        ? `<p style="margin-top:0.5rem"><a class="btn-mini solid" href="${escHtml(e.meet)}" target="_blank" rel="noopener">Join the Meet</a></p>`
+        : `<p class="muted" style="font-size:0.8rem;margin-top:0.3rem">Video call with no Meet link yet: send them one.</p>`)
       : ""}
     ${e.note ? `<p class="muted" style="font-size:0.8rem;margin-top:0.3rem">&ldquo;${escHtml(e.note)}&rdquo;</p>` : ""}
   `;
