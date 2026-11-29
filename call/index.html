@@ -60,11 +60,11 @@
       <label class="field" style="margin-top:0.8rem"><span>Your email</span>
         <input id="mail" type="email" maxlength="120" placeholder="So I can confirm it">
       </label>
-      <div class="via" id="via-wrap" role="radiogroup" aria-label="How we talk">
+      <div class="via" id="via-wrap" role="radiogroup" aria-label="How we talk" hidden>
         <span class="via-label">How we talk</span>
         <div class="via-row">
           <button type="button" class="via-btn" role="radio" aria-checked="true" data-via="phone">Phone call</button>
-          <button type="button" class="via-btn" role="radio" aria-checked="false" data-via="video">Video call<small>Google Meet</small></button>
+          <button type="button" class="via-btn" role="radio" aria-checked="false" data-via="video">Video call<small id="via-name">Zoom</small></button>
         </div>
       </div>
       <label class="field" id="phone-wrap" style="margin-top:0.8rem"><span>Your phone</span>

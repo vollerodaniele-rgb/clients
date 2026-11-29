@@ -939,7 +939,7 @@ async function bookedCalls() {
       where: b.email,
       phone: b.phone || "",
       via: b.via || "phone",
-      meet: /^https:\/\/meet\.google\.com\//.test(b.meet || "") ? b.meet : "",
+      meet: /^https:\/\//.test(b.meet || "") ? b.meet : "",
       note: b.note || "",
       id: b.id,
       email: b.email || "",
@@ -1032,8 +1032,8 @@ function agendaRow(e, past) {
       : ""}
     ${e.kind === "call" && e.via === "video"
       ? (e.meet
-        ? `<p style="margin-top:0.5rem"><a class="btn-mini solid" href="${escHtml(e.meet)}" target="_blank" rel="noopener">Join the Meet</a></p>`
-        : `<p class="muted" style="font-size:0.8rem;margin-top:0.3rem">Video call with no Meet link yet: send them one.</p>`)
+        ? `<p style="margin-top:0.5rem"><a class="btn-mini solid" href="${escHtml(e.meet)}" target="_blank" rel="noopener">Join the call</a></p>`
+        : `<p class="muted" style="font-size:0.8rem;margin-top:0.3rem">Video call with no link yet: send them one.</p>`)
       : ""}
     ${e.note ? `<p class="muted" style="font-size:0.8rem;margin-top:0.3rem">&ldquo;${escHtml(e.note)}&rdquo;</p>` : ""}
   `;

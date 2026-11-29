@@ -585,8 +585,14 @@
         portal, calls from the times you are offering.
       </p>
       <div class="meet-panel" id="meet-panel" hidden>
-        <div class="meet-what"><b>Video calls</b><span class="muted" id="meet-state">Checking Google...</span></div>
-        <button class="btn-mini" id="meet-go" type="button" hidden>Connect Google</button>
+        <div class="meet-what"><b>Video calls</b><span class="muted" id="meet-state">Checking Zoom...</span></div>
+        <div class="row" style="flex-basis:100%;gap:0.5rem">
+          <label class="field" style="flex:1;min-width:12rem"><span>Backup link (your personal Zoom room)</span>
+            <input id="meet-link" type="url" maxlength="300" placeholder="https://us05web.zoom.us/j/...">
+          </label>
+          <button class="btn-mini solid" id="meet-save" type="button" style="align-self:flex-end">Save</button>
+        </div>
+        <p class="form-msg" id="meet-msg" style="flex-basis:100%"></p>
       </div>
       <div id="agenda-list"><p class="muted" style="font-size:0.9rem">Loading...</p></div>
       <div id="agenda-past" style="margin-top:1.1rem"></div>

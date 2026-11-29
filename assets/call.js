@@ -427,7 +427,7 @@ function done(name, email, phoneUsed) {
       ${esc(longDate(picked.date))} at ${esc(picked.time)}. A confirmation is on its way to
       ${esc(email)}, with a calendar invitation. ${phoneUsed
         ? "I will call you on " + esc(phoneUsed) + "."
-        : "It is a Google Meet: the link is in that email, and it opens in the browser, nothing to install."}
+        : "It is a video call: the link is in that email."}
     </p>
     <p class="transfer-expiry">Something come up? Reply to that email and we will move it.</p>
   `;
@@ -462,6 +462,21 @@ function esc(s) {
   return div.innerHTML;
 }
 
+
+/* Video is only offered once the studio has a way to make the link,
+   and the page only ever learns that, never a link itself. */
+(async function offerVideo() {
+  try {
+    const res = await fetch(RELAY + "/call/video", { cache: "no-store" });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (!v.on) return;
+    const name = document.getElementById("via-name");
+    if (name && v.name) name.textContent = v.name;
+    const wrap = document.getElementById("via-wrap");
+    if (wrap && !MOVING) wrap.hidden = false;
+  } catch { /* phone only, as before */ }
+})();
 
 /* Phone or video. Phone is the default because it is what most people
    picked before there was a choice; video hides the number, which a
