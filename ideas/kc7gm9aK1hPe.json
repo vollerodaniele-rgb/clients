@@ -30,7 +30,12 @@
   "examples": {
     "title": "Example",
     "note": "This is a general idea of the concept. The final film would be shorter, more dynamic, and built specifically for social media with high-end visuals, real action, and space for you to speak and share your story, mindset, and passion.",
-    "videos": []
+    "videos": [
+      {
+        "url": "https://youtu.be/r8P3-G6hAFY?is=QH9Kihx-4JZOHhpS",
+        "label": ""
+      }
+    ]
   },
   "moodboard": {
     "title": "Moodboard",
