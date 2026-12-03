@@ -14,68 +14,49 @@
       "num": "01 · The core",
       "name": "Essential",
       "tag": "The day filmed, cleanly",
-      "price": "€865",
-      "per": "one off · VAT excl.",
-      "featured": false,
+      "price": "$865",
+      "per": "",
+      "featured": true,
       "badge": "",
       "features": [
         {
-          "key": "shootday",
-          "what": "A full shoot day on site",
-          "sub": "Shot around your day rather than against it.",
-          "n": 1
+          "key": "reels",
+          "n": 8,
+          "what": "8 planned reels",
+          "sub": "Chosen and written before the shoot day, filmed in one session."
         },
         {
-          "key": "photos",
-          "what": "60 ready to post photographs",
-          "sub": "Edited, framed for feed and stories, delivered with the reels.",
-          "n": 60
+          "key": "identity",
+          "what": "A new visual identity",
+          "sub": "How the brand looks and sounds on camera, agreed before we film."
         }
-      ]
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      }
     },
     {
       "num": "02 · The full day",
       "name": "Signature",
       "tag": "The day filmed, and the pieces to post from it",
-      "price": "€1480",
-      "per": "one off · VAT excl.",
+      "price": "$1480",
+      "per": "",
       "featured": false,
       "badge": "",
       "features": [
         {
-          "key": "shootday",
-          "what": "A full shoot day on site",
-          "sub": "Shot around your day rather than against it.",
-          "n": 1
-        },
-        {
           "key": "reels",
-          "what": "4 planned reels",
-          "sub": "Chosen and written before the shoot day, filmed in one session.",
-          "n": 4
+          "n": 8,
+          "what": "8 planned reels",
+          "sub": "Chosen and written before the shoot day, filmed in one session."
         },
         {
-          "key": "photos",
-          "what": "150 ready to post photographs",
-          "sub": "Edited, framed for feed and stories, delivered with the reels.",
-          "n": 150
+          "key": "interview",
+          "n": 5,
+          "what": "5 interview reels",
+          "sub": "One of your people on camera, answering a question clients actually ask."
         },
-        {
-          "key": "brainstorm",
-          "what": "A brainstorm session",
-          "sub": "We plan it together before anything is filmed."
-        }
-      ]
-    },
-    {
-      "num": "03 · The full build",
-      "name": "Complete",
-      "tag": "Everything, from the plan to the last cutdown",
-      "price": "€2240",
-      "per": "one off · VAT excl.",
-      "featured": true,
-      "badge": "Most complete",
-      "features": [
         {
           "key": "shootday",
           "what": "A full shoot day on site",
@@ -83,21 +64,14 @@
           "n": 1
         },
         {
-          "key": "reels",
-          "what": "6 planned reels",
-          "sub": "Chosen and written before the shoot day, filmed in one session.",
-          "n": 6
-        },
-        {
-          "key": "photos",
-          "what": "250 ready to post photographs",
-          "sub": "Edited, framed for feed and stories, delivered with the reels.",
-          "n": 250
-        },
-        {
           "key": "brainstorm",
           "what": "A brainstorm session",
           "sub": "We plan it together before anything is filmed."
+        },
+        {
+          "key": "identity",
+          "what": "A new visual identity",
+          "sub": "How the brand looks and sounds on camera, agreed before we film."
         },
         {
           "key": "secondcam",
@@ -106,11 +80,75 @@
         },
         {
           "key": "delivery",
-          "what": "Delivery within 14 days",
-          "sub": "Counted from the shoot day.",
-          "n": 14
+          "n": 7,
+          "what": "Delivery within 7 days",
+          "sub": "Counted from the shoot day."
         }
-      ]
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      },
+      "was": "$1740"
+    },
+    {
+      "num": "03 · The full build",
+      "name": "Complete",
+      "tag": "Everything, from the plan to the last cutdown",
+      "price": "$2240",
+      "per": "",
+      "featured": false,
+      "badge": "Most complete",
+      "features": [
+        {
+          "key": "reels",
+          "n": 8,
+          "what": "8 planned reels",
+          "sub": "Chosen and written before the shoot day, filmed in one session."
+        },
+        {
+          "key": "interview",
+          "n": 8,
+          "what": "8 interview reels",
+          "sub": "One of your people on camera, answering a question clients actually ask."
+        },
+        {
+          "key": "photos",
+          "n": 10,
+          "what": "10 ready to post photographs",
+          "sub": "Edited, framed for feed and stories, delivered with the reels."
+        },
+        {
+          "key": "brainstorm",
+          "what": "A brainstorm session",
+          "sub": "We plan it together before anything is filmed."
+        },
+        {
+          "key": "identity",
+          "what": "A new visual identity",
+          "sub": "How the brand looks and sounds on camera, agreed before we film."
+        },
+        {
+          "key": "secondcam",
+          "what": "A second camera",
+          "sub": "Two angles on the moments that only happen once."
+        },
+        {
+          "key": "priority",
+          "what": "Priority on the calendar",
+          "sub": "First choice of shoot dates."
+        },
+        {
+          "key": "delivery",
+          "n": 5,
+          "what": "Delivery within 5 days",
+          "sub": "Counted from the shoot day."
+        }
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      }
     }
   ],
   "notes": [
@@ -147,7 +185,7 @@
   "terms": [
     {
       "k": "Price",
-      "v": "For the job, VAT excluded, no hidden production costs"
+      "v": " no hidden production costs"
     },
     {
       "k": "Deposit",
