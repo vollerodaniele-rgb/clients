@@ -2,33 +2,33 @@
   "kicker": "Proposal",
   "client": "JAYA BEAUTY",
   "format": "Beauty expert",
-  "hook": "This is not about filming a fighter. It's about capturing the hunger, the pressure, and the mindset behind the name.",
+  "hook": "This is not about filming eyebrows. It's about capturing the patience, the precision, and the tradition behind every single line.",
   "intro": {
     "title": "Introduction",
-    "text": "Noir au Noir is a creative production company specializing in high-end visual storytelling across fashion, luxury, hospitality, and culture.\n\nFrom cinematic campaigns and editorial photography to short documentaries, we create distinctive visuals that combine artistic direction, storytelling, and cinematic precision."
+    "text": "Noir au Noir is a creative production company specializing in high-end visual storytelling across fashion, luxury, beauty, and culture.\n\nFrom cinematic brand films and editorial portraits to short documentaries, we create visuals that slow the moment down — the steady hand, the fine detail, the calm of the chair — and turn a craft people rarely see up close into a story they feel."
   },
   "pillars": {
     "title": "Precision. Passion. Perfection.",
     "items": [
       {
-        "text": "Cinematic, high-end films built around JAYA BEAUTY's world. The work, the ambition, the pressure, and the story most people never get to see."
+        "text": "Cinematic, high-end films built around JAYA BEAUTY's world. The steady hand, the fine detail, the calm of the chair, and the craft most people never see up close."
       },
       {
-        "text": "Capture what drives JAYA BEAUTY: the ambition, the discipline, the intensity, and the emotion behind the name."
+        "text": "Capture what drives JAYA BEAUTY: the tradition, the patience, the care, and the soul behind every line."
       },
       {
-        "text": "Turn JAYA BEAUTY's journey into something people feel, not just watch. Cinema instead of content."
+        "text": "Turn JAYA BEAUTY's craft into something people feel, not just watch. Cinema instead of content."
       }
     ]
   },
   "concept": {
     "title": "The concept",
     "points": [
-      "Raw moments from training, weight cuts, camp, and life behind the scenes",
-      "Obsessive repetition capturing the pursuit of perfection in his movement and technique",
-      "Cinematic close-ups of JAYA BEAUTY, his environment, details, and movement",
-      "Sound, silence, crowd energy, and atmosphere creating tension and emotion",
-      "JAYA BEAUTY's voice-over sharing his mindset, ambition, struggles, and vision"
+      "Quiet moments from the studio: opening up, preparing the thread, the calm before the first client",
+      "Slow, repeated close-ups of the thread at work, capturing the precision behind every single line",
+      "Cinematic macro shots of brows, henna, hands, and the details most people never notice",
+      "Soft light, natural sound, and silence creating a calm, intimate, almost meditative atmosphere",
+      "Manisha's voice-over sharing her roots, her craft, her care, and why beauty is more than what you see"
     ]
   },
   "examples": {
@@ -38,44 +38,7 @@
   },
   "moodboard": {
     "title": "Moodboard",
-    "images": [
-      {
-        "src": "ideas/_preset/1.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/2.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/3.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/4.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/5.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/6.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/7.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/8.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/9.jpg",
-        "caption": ""
-      }
-    ]
+    "images": []
   },
   "closing": "A project at this level deserves a real conversation. Let's discuss it properly.",
   "cta": {
