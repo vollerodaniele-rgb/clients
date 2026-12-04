@@ -79,6 +79,12 @@
           "key": "identity",
           "what": "A new visual identity",
           "sub": "How the brand looks and sounds on camera, agreed before we film."
+        },
+        {
+          "key": "delivery",
+          "n": 10,
+          "what": "Delivery within 10 days",
+          "sub": "Counted from the shoot day."
         }
       ],
       "mix": {
@@ -141,6 +147,12 @@
           "key": "priority",
           "what": "Priority on the calendar",
           "sub": "First choice of shoot dates."
+        },
+        {
+          "key": "delivery",
+          "n": 7,
+          "what": "Delivery within 7 days",
+          "sub": "Counted from the shoot day."
         }
       ],
       "mix": {
