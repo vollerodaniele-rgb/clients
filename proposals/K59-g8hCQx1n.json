@@ -14,7 +14,7 @@
       "num": "01 · The core",
       "name": "Essential",
       "tag": "The day filmed, cleanly",
-      "price": "€1240",
+      "price": "$1240",
       "per": "one-take reels",
       "featured": false,
       "badge": "",
@@ -53,7 +53,7 @@
       "num": "02 · The full day",
       "name": "Commercial",
       "tag": "The day filmed, and the pieces to post from it",
-      "price": "€1950",
+      "price": "$1950",
       "per": "",
       "featured": true,
       "badge": "",
@@ -87,15 +87,15 @@
           "1 Commerical video"
         ]
       },
-      "was": "2350"
+      "was": "$2350"
     },
     {
       "num": "03 · The full build",
       "name": "Complete",
       "tag": "Everything, from the plan to the last cutdown",
-      "price": "€3750",
+      "price": "$3750",
       "per": "",
-      "featured": true,
+      "featured": false,
       "badge": "Most complete",
       "features": [
         {
@@ -149,7 +149,7 @@
           "1 Commerical video"
         ]
       },
-      "was": "4760"
+      "was": "$4760"
     }
   ],
   "notes": [
