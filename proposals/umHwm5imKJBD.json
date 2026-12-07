@@ -14,30 +14,40 @@
       "num": "01 · The core",
       "name": "Essential",
       "tag": "The day filmed, cleanly",
-      "price": "€300",
-      "per": "one off · VAT excl.",
+      "price": "$300",
+      "per": "",
       "featured": false,
       "badge": "",
       "features": [
         {
-          "key": "shootday",
-          "what": "A full shoot day on site",
-          "sub": "Shot around your day rather than against it.",
-          "n": 1
+          "key": "reels",
+          "n": 4,
+          "what": "4 planned reels",
+          "sub": "Chosen and written before the shoot day, filmed in one session."
         },
         {
-          "key": "photos",
-          "what": "60 ready to post photographs",
-          "sub": "Edited, framed for feed and stories, delivered with the reels.",
-          "n": 60
+          "key": "priority",
+          "what": "Priority on the calendar",
+          "sub": "First choice of shoot dates."
+        },
+        {
+          "key": "delivery",
+          "n": 10,
+          "what": "Delivery within 10 days",
+          "sub": "Counted from the shoot day."
         }
-      ]
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      },
+      "was": "$450"
     }
   ],
   "notes": [
     {
       "title": "How long it takes",
-      "body": "The finished work is delivered within three weeks of the shoot. You can follow where it has got to in your portal rather than having to ask."
+      "body": "The finished work is delivered within 10 days of the shoot. You can follow where it has got to in your portal rather than having to ask."
     },
     {
       "title": "Your client portal",
@@ -67,20 +77,8 @@
   },
   "terms": [
     {
-      "k": "Price",
-      "v": "For the job, VAT excluded, no hidden production costs"
-    },
-    {
-      "k": "Deposit",
-      "v": "50 percent to reserve the date"
-    },
-    {
       "k": "Balance",
       "v": "On delivery"
-    },
-    {
-      "k": "Invoices",
-      "v": "Payable within 30 days"
     },
     {
       "k": "Shoot day",
@@ -88,7 +86,7 @@
     },
     {
       "k": "Delivery",
-      "v": "Within three weeks of the shoot"
+      "v": "Within 10 days of the shoot"
     },
     {
       "k": "Client portal",
