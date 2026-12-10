@@ -21,7 +21,16 @@
   },
   "filmPlan": {
     "month": "",
-    "items": []
+    "items": [
+      {
+        "what": "treatments reels",
+        "note": ""
+      },
+      {
+        "what": "introduction of doctor/workers",
+        "note": ""
+      }
+    ]
   },
   "months": [],
   "documents": [],
