@@ -1,0 +1,47 @@
+{
+  "name": "CYNTHETIC MEDI",
+  "tagline": "Everything about the job in one place: the day, what we film, where the edit has got to and when it lands.",
+  "dealNotes": "What we agreed for the job.",
+  "deal": [
+    {
+      "num": "4",
+      "label": "reels"
+    },
+    {
+      "num": "4",
+      "label": "interview"
+    }
+  ],
+  "nextShoot": {
+    "date": "",
+    "time": "",
+    "location": "218 N. Lincoln Ave Suite 108, Corona CA. 92882",
+    "focus": "First shoot of the partnership",
+    "checklist": []
+  },
+  "filmPlan": {
+    "month": "",
+    "items": []
+  },
+  "months": [],
+  "documents": [],
+  "invoices": [],
+  "posts": [],
+  "contact": {
+    "line": "NOIR AU NOIR",
+    "email": "info@noiraunoir.com",
+    "note": ""
+  },
+  "kind": "project",
+  "project": {
+    "what": "",
+    "stages": [
+      "Booked",
+      "Filmed",
+      "Editing",
+      "Delivered"
+    ],
+    "stage": 0,
+    "deliverBy": ""
+  }
+}
