@@ -13,8 +13,8 @@
     }
   ],
   "nextShoot": {
-    "date": "",
-    "time": "",
+    "date": "2027-01-12",
+    "time": "11:00",
     "location": "218 N. Lincoln Ave Suite 108, Corona CA. 92882",
     "focus": "First shoot of the partnership",
     "checklist": []
@@ -43,5 +43,11 @@
     ],
     "stage": 0,
     "deliverBy": ""
-  }
+  },
+  "shootPick": {
+    "asked": false,
+    "note": "",
+    "options": []
+  },
+  "deliveries": []
 }
