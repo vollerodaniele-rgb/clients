@@ -13,7 +13,7 @@
     }
   ],
   "nextShoot": {
-    "date": "2027-01-12",
+    "date": "2026-12-12",
     "time": "11:00",
     "location": "218 N. Lincoln Ave Suite 108, Corona CA. 92882",
     "focus": "First shoot of the partnership",
@@ -21,16 +21,7 @@
   },
   "filmPlan": {
     "month": "",
-    "items": [
-      {
-        "what": "treatments reels",
-        "note": ""
-      },
-      {
-        "what": "introduction of doctor/workers",
-        "note": ""
-      }
-    ]
+    "items": []
   },
   "months": [],
   "documents": [],
