@@ -21,7 +21,16 @@
   },
   "filmPlan": {
     "month": "",
-    "items": []
+    "items": [
+      {
+        "what": "Introduction doctor/ceo",
+        "note": ""
+      },
+      {
+        "what": "treatments showcase",
+        "note": ""
+      }
+    ]
   },
   "months": [],
   "documents": [],
