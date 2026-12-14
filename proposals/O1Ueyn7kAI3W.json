@@ -1,9 +1,9 @@
 {
   "studio": "NOIR AU NOIR",
-  "client": "dephy.com",
+  "client": "DEPHY",
   "subtitle": "CES 2027",
   "kind": "project",
-  "kicker": "Videography Proposal · One off",
+  "kicker": "Cinematic Proposal · One off",
   "footer": "Prepared for dephy.com CES 2027",
   "intro": {
     "lead": "Ways to work together",
@@ -15,10 +15,22 @@
       "name": "Essential",
       "tag": "The day filmed, cleanly",
       "price": "€4.500",
-      "per": "one off · VAT excl.",
+      "per": "",
       "featured": false,
       "badge": "",
       "features": [
+        {
+          "key": "reels",
+          "n": 3,
+          "what": "3 planned reels",
+          "sub": "Chosen and written before the shoot day, filmed in one session."
+        },
+        {
+          "key": "photos",
+          "what": "60 ready to post photographs",
+          "sub": "Edited, framed for feed and stories, delivered with the reels.",
+          "n": 60
+        },
         {
           "key": "shootday",
           "what": "A full shoot day on site",
@@ -26,12 +38,24 @@
           "n": 1
         },
         {
-          "key": "photos",
-          "what": "60 ready to post photographs",
-          "sub": "Edited, framed for feed and stories, delivered with the reels.",
-          "n": 60
+          "key": "brainstorm",
+          "what": "A brainstorm session",
+          "sub": "We plan it together before anything is filmed."
+        },
+        {
+          "key": "identity",
+          "what": "A new visual identity",
+          "sub": "How the brand looks and sounds on camera, agreed before we film."
+        },
+        {
+          "what": "one documentary ",
+          "sub": "1"
         }
-      ]
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      }
     },
     {
       "num": "02 · The full day",
@@ -65,7 +89,11 @@
           "what": "A brainstorm session",
           "sub": "We plan it together before anything is filmed."
         }
-      ]
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      }
     },
     {
       "num": "03 · The full build",
@@ -110,7 +138,11 @@
           "sub": "Counted from the shoot day.",
           "n": 14
         }
-      ]
+      ],
+      "mix": {
+        "label": "",
+        "chips": []
+      }
     }
   ],
   "notes": [
