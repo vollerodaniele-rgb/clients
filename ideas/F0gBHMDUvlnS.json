@@ -2,7 +2,7 @@
   "kicker": "Proposal",
   "client": "Grace Neutral",
   "format": "Short Cinematic Flash Idea",
-  "hook": "This is not about filming a fighter. It's about capturing the hunger, the pressure, and the mindset behind the name.",
+  "hook": "This is not about filming a tattoo artist at work. It’s about capturing the creative obsession, the individuality, and the mindset behind the name.",
   "intro": {
     "title": "Introduction",
     "text": "Noir au Noir is a creative production company specializing in high-end visual storytelling across fashion, luxury, hospitality, and culture.\n\nFrom cinematic campaigns and editorial photography to short documentaries, we create distinctive visuals that combine artistic direction, storytelling, and cinematic precision."
@@ -24,55 +24,40 @@
   "concept": {
     "title": "The concept",
     "points": [
-      "Raw moments from training, weight cuts, camp, and life behind the scenes",
-      "Obsessive repetition capturing the pursuit of perfection in his movement and technique",
-      "Cinematic close-ups of Grace Neutral, his environment, details, and movement",
-      "Sound, silence, crowd energy, and atmosphere creating tension and emotion",
-      "Grace Neutral's voice-over sharing his mindset, ambition, struggles, and vision"
+      "Raw moments from Grace Neutral’s creative process, tattoo sessions, artistic exploration, and life behind the scenes. Obsessive attention to detail, capturing the pursuit of perfection in her craft and artistic expression. Cinematic close-ups of Grace Neutral, her environment, tattoos, tools, textures, and movement. Sound, silence, atmosphere, and subtle details creating tension and emotion. Grace Neutral’s voice-over sharing her mindset, creative vision, inspirations, and personal journey."
     ]
   },
   "examples": {
     "title": "Example",
     "note": "This is a general idea of the concept. The final film would be shorter, more dynamic, and built specifically for social media with high-end visuals, real action, and space for you to speak and share your story, mindset, and passion.",
-    "videos": []
+    "videos": [
+      {
+        "url": "https://youtu.be/r8P3-G6hAFY",
+        "label": ""
+      }
+    ]
   },
   "moodboard": {
     "title": "Moodboard",
     "images": [
       {
-        "src": "ideas/_preset/1.jpg",
+        "src": "ideas/F0gBHMDUvlnS/my4vczvmp464.jpg",
         "caption": ""
       },
       {
-        "src": "ideas/_preset/2.jpg",
+        "src": "ideas/F0gBHMDUvlnS/my4vd1dmvbk5.jpg",
         "caption": ""
       },
       {
-        "src": "ideas/_preset/3.jpg",
+        "src": "ideas/F0gBHMDUvlnS/my4vd2jzl8n8.jpg",
         "caption": ""
       },
       {
-        "src": "ideas/_preset/4.jpg",
+        "src": "ideas/F0gBHMDUvlnS/my4vd3wgton7.jpg",
         "caption": ""
       },
       {
-        "src": "ideas/_preset/5.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/6.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/7.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/8.jpg",
-        "caption": ""
-      },
-      {
-        "src": "ideas/_preset/9.jpg",
+        "src": "ideas/F0gBHMDUvlnS/my4vd55u67zw.jpg",
         "caption": ""
       }
     ]
