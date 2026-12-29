@@ -219,7 +219,8 @@ function drawCalendar(slots) {
   byDay = new Map();
   for (const s of slots) {
     if (!byDay.has(s.date)) byDay.set(s.date, []);
-    byDay.get(s.date).push(s.time);
+    // the whole slot, not just its hour: .src is what the relay books
+    byDay.get(s.date).push(s);
   }
 
   const first = [...byDay.keys()].sort()[0];
@@ -296,14 +297,14 @@ function showHours(date, cell) {
   const list = document.createElement("div");
   list.className = "hour-row";
 
-  for (const time of byDay.get(date)) {
+  for (const slot of byDay.get(date)) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "hour";
-    btn.textContent = time;
+    btn.textContent = slot.time;
     btn.addEventListener("click", () => {
       for (const h of list.querySelectorAll(".hour")) h.classList.toggle("chosen", h === btn);
-      chooseHour({ date, time });
+      chooseHour(slot);
     });
     list.appendChild(btn);
   }
