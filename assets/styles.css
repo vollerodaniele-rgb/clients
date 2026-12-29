@@ -2545,3 +2545,39 @@ body.reels-only .pt-brand { flex: 1; text-align: center; }
 }
 .meet-what { flex: 1; min-width: 12rem; display: grid; gap: 0.15rem; }
 .meet-what .muted { font-size: 0.82rem; }
+
+/* ============ ASKING FOR A CHANGE ON A FILM ============ */
+.delivery-row { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--line-soft); }
+.delivery-row .delivery-file { flex: 1; min-width: 0; border-top: 0; }
+.delivery-watch {
+  flex: 0 0 auto; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.8rem; color: var(--text);
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.delivery-watch:hover { border-color: rgba(255, 255, 255, 0.5); }
+.delivery-watch:focus-visible, .film-note:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.ev-bar .ev-ghost { padding: 0.65rem 1.2rem; font-size: 0.7rem; cursor: pointer; }
+.film-box { background: rgba(0, 0, 0, 0.72); }
+.film-box .ev-card { background-color: rgba(14, 14, 18, 0.94); width: min(62rem, 100%); max-height: calc(100dvh - 20px); overflow-y: auto; }
+.film-name { font-size: 0.9rem; overflow-wrap: anywhere; }
+.film-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 1.4rem; align-items: start; }
+.film-body video { width: 100%; max-height: 72vh; border-radius: 12px; background: #000; display: block; }
+.film-side form { display: grid; gap: 0.8rem; margin-top: 1rem; }
+.film-side textarea { resize: vertical; font-size: 16px; }
+.film-side .ev-go { justify-self: start; }
+.film-how { font-size: 0.9rem; line-height: 1.55; color: var(--dim); }
+.film-time { color: var(--text); font-variant-numeric: tabular-nums; }
+.film-notes { margin-top: 0.6rem; }
+.film-note {
+  display: flex; gap: 0.8rem; width: 100%; padding: 0.7rem 0; text-align: left; cursor: pointer; font: inherit; font-size: 0.9rem;
+  color: var(--text); background: none; border: 0; border-top: 1px solid var(--line-soft);
+}
+.film-note b { font-weight: 500; font-variant-numeric: tabular-nums; min-width: 2.4rem; }
+.film-note span { overflow-wrap: anywhere; }
+.film-note i { font-style: normal; color: var(--dim); }
+.film-note.done { color: var(--dim); }
+@media (max-width: 40rem) {
+  .delivery-row { flex-wrap: wrap; gap: 0; padding-bottom: 0.8rem; }
+  .delivery-row .delivery-file { flex-basis: 100%; }
+  .film-body { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .film-body video { max-height: 46vh; }
+}

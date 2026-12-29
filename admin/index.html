@@ -17,9 +17,13 @@
       css.rel = "stylesheet";
       css.href = "../assets/styles.css?t=" + stamp;
       here.parentNode.insertBefore(css, here);
+      var room = document.createElement("link");
+      room.rel = "stylesheet";
+      room.href = "../assets/room.css?t=" + stamp;
+      here.parentNode.insertBefore(room, here);
       // lock.js after dashboard.js, which is where the key name and the
       // unlock switch live, and before sheets.js, which is what it holds
-      ["dashboard.js", "lock.js", "proposals.js", "ideas.js", "boxes.js", "transfers.js", "agenda.js", "calendar.js", "people.js", "usage.js", "links.js", "gear.js", "meet.js", "sheets.js", "drop.js"].forEach(function (file) {
+      ["dashboard.js", "lock.js", "proposals.js", "ideas.js", "boxes.js", "transfers.js", "agenda.js", "calendar.js", "people.js", "usage.js", "links.js", "gear.js", "meet.js", "sheets.js", "desk.js", "sales.js", "shootday.js", "drop.js"].forEach(function (file) {
         var js = document.createElement("script");
         js.src = "../assets/" + file + "?t=" + stamp;
         js.async = false;
@@ -29,52 +33,6 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
   <style>
-    .dash { max-width: 56rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-    .dash-title { font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; letter-spacing: -0.03em; }
-    .dash-sub { color: var(--dim); margin: 0.4rem 0 2rem; }
-
-    /* The sheets. Nine panels down one page meant scrolling past
-       eight things to reach the ninth, so they are tabs now and only
-       one is on screen at a time.
-
-       It sticks to the top because the whole point is switching, and
-       a tab bar you have to scroll back up to find is no better than
-       the scrolling it replaced. */
-    .sheets {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.8rem;
-      padding: 0.6rem 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sheet-tab {
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: none;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      color: var(--dim);
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.15s, border-color 0.15s;
-    }
-
-    .sheet-tab:hover { color: var(--text); border-color: var(--line); }
-    .sheet-tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-
-    /* white on black for the one you are on. A border alone is close
-       to invisible against this background, which is the same trap the
-       shoot date picker fell into. */
     .link-head {
       margin: 1.4rem 0 0.5rem;
       font-size: 0.68rem;
@@ -154,76 +112,7 @@
       .bc-dots .bc-swatch { width: 7px; height: 7px; }
     }
 
-    /* On a phone: no tab bar. One glass button at the bottom, and a glass
-       panel that rises from there with every sheet as a tile. Only the
-       site's whites and the soft light the portals have behind them. */
-    .sheet-menu-btn, .sheet-veil, .sheet-drawer { display: none; }
     @media (max-width: 40rem) {
-      .sheets { display: none; }
-      .dash { padding-bottom: 7rem; }
-
-      .sheet-menu-btn {
-        display: flex; align-items: center; gap: 0.6rem; position: fixed; z-index: 30;
-        left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
-        padding: 0.72rem 1rem 0.72rem 0.95rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
-        font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-        color: var(--text); border: 1px solid rgba(255, 255, 255, 0.16); border-top-color: rgba(255, 255, 255, 0.28);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03)), rgba(16, 16, 20, 0.55);
-        backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
-        box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.4);
-        transition: transform 0.2s;
-      }
-      .sheet-menu-btn:active { transform: translateX(-50%) scale(0.97); }
-      .sheet-menu-btn svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
-      .sheet-menu-btn .sheet-menu-caret { width: 14px; height: 14px; opacity: 0.55; margin-left: 0.1rem; }
-
-      .sheet-veil:not([hidden]) {
-        display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.42);
-        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: sheet-fade 0.25s ease;
-      }
-
-      .sheet-drawer:not([hidden]) {
-        display: block; position: fixed; z-index: 41; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
-        max-height: 84vh; overflow: auto; padding: 8px 16px 18px; border-radius: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.12); border-top-color: rgba(255, 255, 255, 0.26);
-        background:
-          radial-gradient(28rem 14rem at 88% -12%, rgba(255, 255, 255, 0.13), transparent 62%),
-          radial-gradient(22rem 12rem at -10% 112%, rgba(255, 255, 255, 0.06), transparent 62%),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
-          rgba(14, 14, 18, 0.62);
-        backdrop-filter: blur(32px) saturate(190%); -webkit-backdrop-filter: blur(32px) saturate(190%);
-        box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-        animation: sheet-rise 0.34s cubic-bezier(.2, .8, .2, 1);
-      }
-      .sheet-grab { display: block; width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); margin: 2px auto 8px; }
-      .sheet-drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; }
-      .sheet-drawer-mark { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5em; color: rgba(242, 242, 242, 0.62); }
-      .sheet-drawer-x {
-        width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--text); font-size: 1.05rem; line-height: 1;
-        background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
-      }
-      .sheet-group { margin: 16px 4px 8px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(242, 242, 242, 0.4); }
-      .sheet-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-      .sheet-tile {
-        display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 76px; padding: 12px 4px 10px;
-        border-radius: 18px; cursor: pointer; color: rgba(242, 242, 242, 0.7);
-        font-family: var(--font-body); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.01em;
-        background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
-        animation: sheet-tile-in 0.4s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 18ms + 60ms);
-      }
-      .sheet-tile svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .sheet-tile span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .sheet-tile:active { transform: scale(0.96); }
-      .sheet-tile.on {
-        color: var(--text); background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.34);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 26px -8px rgba(255, 255, 255, 0.35);
-      }
-      @keyframes sheet-rise { from { transform: translateY(calc(100% + 20px)); } to { transform: none; } }
-      @keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes sheet-tile-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
       /* the calendar's controls, smaller */
       .bc-top { gap: 0.6rem; }
       .bc-nav { gap: 0.3rem; }
@@ -231,10 +120,6 @@
       .bc-kinds { gap: 0.3rem; }
       .bc-kind { padding: 0.25rem 0.6rem; font-size: 0.66rem; gap: 0.35rem; }
     }
-    @media (max-width: 40rem) and (prefers-reduced-motion: reduce) {
-      .sheet-drawer, .sheet-veil, .sheet-tile { animation: none !important; }
-    }
-
     /* Contacts: a glass folder per event, opened to see its guests */
     .people-folder {
       margin-bottom: 0.6rem; border-radius: var(--radius); border: 1px solid var(--line);
@@ -250,16 +135,6 @@
     .people-folder summary span { font-size: 0.78rem; white-space: nowrap; }
     .people-folder summary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: var(--radius); }
     .people-folder-body { padding: 0 1.1rem 0.6rem; }
-
-    .sheet-tab.on {
-      background: var(--text);
-      border-color: var(--text);
-      color: var(--bg);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sheet-tab { transition: none; }
-    }
 
     .panel {
       border: 1px solid var(--line); border-radius: var(--radius);
@@ -354,10 +229,38 @@
   </section>
 
   <div class="dash">
-    <h1 class="dash-title">Clients</h1>
-    <p class="dash-sub">Every portal in one place. Pick one to edit it.</p>
+    <header class="dash-head">
+      <div>
+        <h1 class="dash-title" id="sheet-title">Today</h1>
+        <p class="dash-sub" id="sheet-sub" hidden></p>
+      </div>
+      <div class="dash-act" id="sheet-act"></div>
+    </header>
 
-    <nav class="sheets" id="sheet-tabs" aria-label="Sections"></nav>
+    <nav class="sheets" id="sheet-tabs" aria-label="In this section" hidden></nav>
+
+    <!-- what needs him, what is coming, and what he does most -->
+    <section id="sheet-today" hidden>
+      <div class="today-clocks" data-clocks></div>
+      <div class="today">
+        <div class="panel">
+          <h2>Needs you</h2>
+          <div id="today-needs"><p class="muted today-line">Looking...</p></div>
+        </div>
+        <div class="panel">
+          <h2>Next seven days</h2>
+          <div id="today-week"><p class="muted today-line">Looking...</p></div>
+        </div>
+      </div>
+      <div class="quicks" id="today-quick"></div>
+    </section>
+
+    <section id="sheet-sales" hidden><div id="sales-body"><p class="muted">Reading...</p></div></section>
+    <section id="sheet-day" hidden><div id="day-body"><p class="muted">Reading...</p></div></section>
+    <section id="sheet-notes" hidden>
+      <p class="form-msg" id="notes-msg" role="status"></p>
+      <div id="notes-list"><p class="muted">Reading...</p></div>
+    </section>
 
     <section id="sheet-key" hidden>
     <div class="panel">
@@ -397,7 +300,6 @@
 
     <section id="sheet-money" hidden>
     <div class="panel" id="money-panel">
-      <h2>Money</h2>
       <div class="totals" id="money-totals"></div>
 
       <div class="row" style="margin-top:1.2rem">
@@ -425,298 +327,6 @@
       <p class="form-msg" id="money-msg" style="margin-top:0.7rem"></p>
 
       <div id="money-list" style="margin-top:1.2rem"></div>
-    </div>
-
-    </section>
-
-    <section id="sheet-clients" hidden>
-    <div class="client-grid" id="client-grid">
-      <p class="muted">Loading clients...</p>
-    </div>
-    </section>
-
-    <section id="sheet-proposals" hidden>
-    <div class="panel" id="proposal-panel">
-      <h2>Proposals</h2>
-      <div id="proposal-list"><p class="muted" style="font-size:0.9rem">Loading proposals...</p></div>
-
-      <div style="border-top:1px solid var(--line-soft); margin-top:1.2rem; padding-top:1.2rem">
-        <p class="how" style="margin-bottom:0.9rem">
-          Fill in the brand and the prices and it builds the page, at an address
-          nobody can guess. You can change everything afterwards.
-        </p>
-        <div class="row">
-          <label class="field" style="flex:1; min-width:10rem"><span>Brand</span>
-            <input id="prop-client" type="text" maxlength="40" placeholder="Fema">
-          </label>
-          <label class="field" style="flex:1; min-width:10rem"><span>Under the name</span>
-            <input id="prop-sub" type="text" maxlength="60" placeholder="Laser &amp; Skin Clinic">
-          </label>
-          <label class="field" style="min-width:11rem"><span>Kind of job</span>
-            <select id="prop-kind">
-              <option value="">Monthly deal</option>
-              <option value="project">One off job</option>
-            </select>
-          </label>
-        </div>
-        <div class="row" style="margin-top:0.6rem">
-          <label class="field" style="min-width:8rem"><span>Package 1 &euro;</span>
-            <input id="prop-p1" type="text" maxlength="12" placeholder="950">
-          </label>
-          <label class="field" style="min-width:8rem"><span>Package 2 &euro;</span>
-            <input id="prop-p2" type="text" maxlength="12" placeholder="1.500">
-          </label>
-          <label class="field" style="min-width:8rem"><span>Package 3 &euro;</span>
-            <input id="prop-p3" type="text" maxlength="12" placeholder="2.700">
-          </label>
-          <button class="btn-mini solid" id="prop-create" style="align-self:flex-end">Create</button>
-        </div>
-        <p class="form-msg" id="prop-msg" style="margin-top:0.7rem"></p>
-      </div>
-    </div>
-
-    <!-- the idea deck that used to be a PowerPoint, as a page they open -->
-    <div class="panel" id="idea-panel">
-      <h2>Ideas</h2>
-      <div id="idea-list"><p class="muted" style="font-size:0.9rem">Loading ideas...</p></div>
-
-      <div style="border-top:1px solid var(--line-soft); margin-top:1.2rem; padding-top:1.2rem">
-        <p class="how" style="margin-bottom:0.9rem">
-          The idea deck you used to send as a PowerPoint, as a page they open
-          on their phone: the hook, the concept, examples and a moodboard.
-          No prices. Fill in who it is for, then the rest on the next screen.
-        </p>
-        <div class="row">
-          <label class="field" style="flex:1; min-width:10rem"><span>Who it is for</span>
-            <input id="idea-client" type="text" maxlength="40" placeholder="Michael Page">
-          </label>
-          <label class="field" style="flex:1; min-width:10rem"><span>What it is</span>
-            <input id="idea-format" type="text" maxlength="60" placeholder="Short form documentary">
-          </label>
-          <button class="btn-mini solid" id="idea-create" style="align-self:flex-end">Create</button>
-        </div>
-        <p class="form-msg" id="idea-msg" style="margin-top:0.7rem"></p>
-      </div>
-    </div>
-
-    </section>
-
-    <section id="sheet-boxes" hidden>
-    <div class="panel" id="box-panel">
-      <h2>Idea boxes</h2>
-      <div id="box-list"><p class="muted" style="font-size:0.9rem">Loading idea boxes...</p></div>
-
-      <div style="border-top:1px solid var(--line-soft); margin-top:1.2rem; padding-top:1.2rem">
-        <p class="how" style="margin-bottom:0.9rem">
-          A page where anyone can send an idea, with a picture or a voice
-          message, no account needed. Same as Last Chapter.
-        </p>
-        <div class="row">
-          <label class="field" style="flex:1; min-width:9rem"><span>Address</span>
-            <input id="box-slug" type="text" maxlength="30" placeholder="kresha">
-          </label>
-          <label class="field" style="flex:1; min-width:9rem"><span>Small line on top</span>
-            <input id="box-kicker" type="text" maxlength="40" placeholder="MC KRESHA">
-          </label>
-          <label class="field" style="flex:1; min-width:9rem"><span>Big title</span>
-            <input id="box-title" type="text" maxlength="40" placeholder="Last Chapter">
-          </label>
-          <button class="btn-mini solid" id="box-create" style="align-self:flex-end">Create</button>
-        </div>
-        <label class="field" style="margin-top:0.6rem"><span>Opening words</span>
-          <input id="box-intro" type="text" maxlength="300"
-            placeholder="A concept, a feeling, a place. Even if it is just a thought, write it down.">
-        </label>
-        <p class="form-msg" id="box-msg" style="margin-top:0.7rem"></p>
-      </div>
-    </div>
-
-    </section>
-
-    <section id="sheet-calendar" hidden>
-    <div class="panel">
-      <div class="bc-top">
-        <h2 id="bc-title" style="margin:0">Calendar</h2>
-        <div class="bc-nav">
-          <button class="btn-month" id="bc-prev" type="button" aria-label="Previous month">&larr;</button>
-          <button class="btn-month" id="bc-today" type="button">Today</button>
-          <button class="btn-month" id="bc-next" type="button" aria-label="Next month">&rarr;</button>
-          <button class="btn-mini" id="bc-refresh" type="button">Refresh</button>
-        </div>
-      </div>
-      <div class="bc-kinds" id="bc-kinds"></div>
-      <p class="muted" id="bc-status" style="font-size:0.82rem;margin-top:0.6rem;min-height:1em"></p>
-      <div class="bc-grid" id="bc-grid"></div>
-      <div id="bc-day"></div>
-    </div>
-
-    <div class="panel">
-      <h2>On your phone</h2>
-      <p class="how" style="margin-bottom:1rem">
-        Your shoots, booked calls and offered times in your phone's own calendar, updating by
-        themselves. Posts stay here. The link is private: anyone who has it can read your agenda,
-        so keep it to yourself, and make a new one if it ever gets out.
-      </p>
-      <div class="row" id="feed-actions">
-        <button class="btn-mini solid" id="feed-show" type="button">Show my calendar link</button>
-      </div>
-      <div id="feed-box" hidden style="margin-top:1rem;display:grid;gap:0.8rem">
-        <a class="btn-mini solid" id="feed-webcal" href="#" style="justify-self:start">Add to iPhone or Mac calendar</a>
-        <div class="row" style="align-items:center">
-          <input id="feed-url" type="text" readonly style="flex:1;min-width:12rem;padding:0.5rem 0.8rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:inherit;font-size:0.8rem">
-          <button class="btn-mini" id="feed-copy" type="button">Copy</button>
-        </div>
-        <p class="muted" style="font-size:0.8rem;line-height:1.6">
-          iPhone: tap the button above and choose Subscribe. Google Calendar: on a computer, Other
-          calendars, the plus, From URL, and paste the copied link. Changes show up within about
-          15 minutes on iPhone; Google can take several hours.
-        </p>
-        <div id="feed-renew"></div>
-      </div>
-      <p class="form-msg" id="feed-msg" style="margin-top:0.6rem"></p>
-    </div>
-    </section>
-
-    <section id="sheet-agenda" hidden>
-    <div class="panel">
-      <h2>Agenda</h2>
-      <p class="how" style="margin-bottom:1rem">
-        Every shoot and every booked call, in order. Shoots come from each client's
-        portal, calls from the times you are offering.
-      </p>
-      <div class="meet-panel" id="meet-panel" hidden>
-        <div class="meet-what"><b>Video calls</b><span class="muted" id="meet-state">Checking Zoom...</span></div>
-        <div class="row" style="flex-basis:100%;gap:0.5rem">
-          <label class="field" style="flex:1;min-width:12rem"><span>Backup link (your personal Zoom room)</span>
-            <input id="meet-link" type="url" maxlength="300" placeholder="https://us05web.zoom.us/j/...">
-          </label>
-          <button class="btn-mini solid" id="meet-save" type="button" style="align-self:flex-end">Save</button>
-        </div>
-        <p class="form-msg" id="meet-msg" style="flex-basis:100%"></p>
-      </div>
-      <div id="agenda-list"><p class="muted" style="font-size:0.9rem">Loading...</p></div>
-      <div id="agenda-past" style="margin-top:1.1rem"></div>
-
-      <div id="agenda-main" style="margin-top:1.8rem"></div>
-      <div id="agenda-asks" style="margin-top:1.8rem"></div>
-      <div id="agenda-invites" style="margin-top:1.8rem"></div>
-      <div id="agenda-hours" style="margin-top:1.8rem"></div>
-      <div id="agenda-slots" style="margin-top:1.8rem"></div>
-    </div>
-
-    <!-- Codes worth free reels on the reels page, for a few days. -->
-    <div class="panel">
-      <h2>Offer codes</h2>
-      <p class="how" style="margin-bottom:1rem">
-        A code worth free reels on the reels page, for a few days only. Send the code, or the
-        link that opens the page with it already applied. The booking arrives with the code on it.
-      </p>
-      <div class="row">
-        <label class="field" style="max-width:7rem"><span>Free reels</span>
-          <input id="code-free" type="number" min="1" max="5" value="1">
-        </label>
-        <label class="field" style="max-width:7rem"><span>Valid for days</span>
-          <input id="code-days" type="number" min="1" max="60" value="7">
-        </label>
-        <label class="field" style="flex:1;min-width:10rem"><span>Your own code (optional)</span>
-          <input id="code-own" type="text" maxlength="20" placeholder="leave empty for a random one">
-        </label>
-        <button class="btn-mini solid" id="code-make" style="align-self:flex-end">Make a code</button>
-      </div>
-      <p class="form-msg" id="code-msg" style="margin-top:0.7rem"></p>
-      <div id="code-list" style="margin-top:1rem"></div>
-    </div>
-
-    </section>
-
-    <section id="sheet-people" hidden>
-    <div class="panel">
-      <h2>Contacts</h2>
-      <p class="how" style="margin-bottom:1rem">
-        Everybody who booked a call or asked to be rung, and every guest who signed in to an
-        event gallery, kept in a folder per event. One line per person, kept after the booking
-        is gone. Stored privately, never in the public repo.
-      </p>
-      <div class="row" style="align-items:flex-end">
-        <label class="field" style="flex:1;min-width:12rem"><span>Search</span>
-          <input id="people-search" type="search" placeholder="A name, a number or an email" autocomplete="off">
-        </label>
-        <button class="btn-mini" id="people-export">Export to a spreadsheet</button>
-      </div>
-      <p class="muted" id="people-count" style="font-size:0.8rem;margin-top:0.8rem"></p>
-      <div id="people-events" style="margin-top:0.6rem"></div>
-      <div id="people-list" style="margin-top:0.6rem"></div>
-    </div>
-    </section>
-
-    <section id="sheet-partners" hidden>
-    <div class="panel">
-      <h2>Partners</h2>
-      <p class="how" style="margin-bottom:1rem">
-        A photographer gets their own page with their name on it, to send to their clients.
-        Whoever brings a client earns 20% of what that client pays, and whoever brought
-        that partner in earns 10% of it, for the client's first 12 months. Only payments
-        marked paid on the Money sheet count.
-      </p>
-      <div class="totals" id="ref-totals" style="margin-bottom:1.4rem"></div>
-      <div class="row">
-        <label class="field" style="flex:1;min-width:10rem"><span>Their name</span>
-          <input id="ref-name" type="text" maxlength="60" placeholder="Marie">
-        </label>
-        <label class="field" style="flex:1;min-width:11rem"><span>What their client gets (optional)</span>
-          <input id="ref-discount" type="text" maxlength="40" placeholder="the first month is &euro;250 off">
-        </label>
-        <label class="field" style="flex:1;min-width:10rem"><span>Brought in by</span>
-          <select id="ref-by"><option value="">Nobody, they came to me</option></select>
-        </label>
-        <button class="btn-mini solid" id="ref-make" style="align-self:flex-end">Make their page</button>
-      </div>
-      <p class="form-msg" id="ref-msg" style="margin-top:0.7rem"></p>
-      <div id="ref-list" style="margin-top:1rem"></div>
-    </div>
-
-    </section>
-
-    <section id="sheet-files" hidden>
-    <div class="panel">
-      <h2>Send files</h2>
-      <p class="how" style="margin-bottom:1rem">
-        Make a link, put files behind it, send it to anyone. It does not expire in a
-        week, and you can kill it whenever you like.
-      </p>
-      <div class="row">
-        <button class="btn-mini solid" id="transfer-new">New link</button>
-      </div>
-      <p class="form-msg" id="transfer-msg" style="margin-top:0.7rem"></p>
-      <div id="transfer-list" style="margin-top:1rem"></div>
-    </div>
-
-    </section>
-
-    <section id="sheet-gear" hidden>
-    <div class="panel">
-      <h2>Gear</h2>
-      <div class="row gear-switch">
-        <button class="bc-kind" type="button" data-gear-view="pack" aria-pressed="true">Pack</button>
-        <button class="bc-kind" type="button" data-gear-view="gear" aria-pressed="false">My gear</button>
-      </div>
-      <p class="form-msg" id="gear-status" role="status" style="margin-top:0.6rem"></p>
-      <div id="gear-body" style="margin-top:0.6rem"><p class="muted" style="font-size:0.9rem">Loading...</p></div>
-    </div>
-    </section>
-
-    <section id="sheet-links" hidden>
-    <div class="panel">
-      <h2>Every link</h2>
-      <p class="how" style="margin-bottom:1rem">
-        Every address you have, in the order you use them. Copy one straight from here
-        rather than typing it. The ones marked never to send are the pages where things
-        are edited.
-      </p>
-      <div class="row">
-        <button class="btn-mini" id="links-again">Read them again</button>
-      </div>
-      <div id="link-list" style="margin-top:1rem"></div>
     </div>
 
     </section>
@@ -768,6 +378,280 @@
       </div>
     </div>
     </section>
+
+    <section id="sheet-clients" hidden>
+    <div class="client-grid" id="client-grid">
+      <p class="muted">Loading clients...</p>
+    </div>
+    </section>
+
+    <section id="sheet-proposals" hidden>
+    <div class="panel" id="proposal-panel">
+      <h2>Proposals</h2>
+      <details class="fold" id="prop-new"><summary>New proposal</summary>
+        <p class="how" style="margin-bottom:0.9rem">
+          Fill in the brand and the prices and it builds the page, at an address
+          nobody can guess. You can change everything afterwards.
+        </p>
+        <div class="row">
+          <label class="field" style="flex:1; min-width:10rem"><span>Brand</span>
+            <input id="prop-client" type="text" maxlength="40" placeholder="Fema">
+          </label>
+          <label class="field" style="flex:1; min-width:10rem"><span>Under the name</span>
+            <input id="prop-sub" type="text" maxlength="60" placeholder="Laser &amp; Skin Clinic">
+          </label>
+          <label class="field" style="min-width:11rem"><span>Kind of job</span>
+            <select id="prop-kind">
+              <option value="">Monthly deal</option>
+              <option value="project">One off job</option>
+            </select>
+          </label>
+        </div>
+        <div class="row" style="margin-top:0.6rem">
+          <label class="field" style="min-width:8rem"><span>Package 1 &euro;</span>
+            <input id="prop-p1" type="text" maxlength="12" placeholder="950">
+          </label>
+          <label class="field" style="min-width:8rem"><span>Package 2 &euro;</span>
+            <input id="prop-p2" type="text" maxlength="12" placeholder="1.500">
+          </label>
+          <label class="field" style="min-width:8rem"><span>Package 3 &euro;</span>
+            <input id="prop-p3" type="text" maxlength="12" placeholder="2.700">
+          </label>
+          <button class="btn-mini solid" id="prop-create" style="align-self:flex-end">Create</button>
+        </div>
+        <p class="form-msg" id="prop-msg" style="margin-top:0.7rem"></p>
+      </details>
+      <div id="proposal-list"><p class="muted" style="font-size:0.9rem">Loading proposals...</p></div>
+    </div>
+
+    <!-- the idea deck that used to be a PowerPoint, as a page they open -->
+    <div class="panel" id="idea-panel">
+      <h2>Ideas</h2>
+      <details class="fold" id="idea-new"><summary>New idea page</summary>
+        <p class="how" style="margin-bottom:0.9rem">
+          The idea deck you used to send as a PowerPoint, as a page they open
+          on their phone: the hook, the concept, examples and a moodboard.
+          No prices. Fill in who it is for, then the rest on the next screen.
+        </p>
+        <div class="row">
+          <label class="field" style="flex:1; min-width:10rem"><span>Who it is for</span>
+            <input id="idea-client" type="text" maxlength="40" placeholder="Michael Page">
+          </label>
+          <label class="field" style="flex:1; min-width:10rem"><span>What it is</span>
+            <input id="idea-format" type="text" maxlength="60" placeholder="Short form documentary">
+          </label>
+          <button class="btn-mini solid" id="idea-create" style="align-self:flex-end">Create</button>
+        </div>
+        <p class="form-msg" id="idea-msg" style="margin-top:0.7rem"></p>
+      </details>
+      <div id="idea-list"><p class="muted" style="font-size:0.9rem">Loading ideas...</p></div>
+    </div>
+
+    </section>
+
+    <section id="sheet-boxes" hidden>
+    <div class="panel" id="box-panel">
+      <details class="fold" id="box-new"><summary>New idea box</summary>
+        <p class="how" style="margin-bottom:0.9rem">
+          A page where anyone can send an idea, with a picture or a voice
+          message, no account needed. Same as Last Chapter.
+        </p>
+        <div class="row">
+          <label class="field" style="flex:1; min-width:9rem"><span>Address</span>
+            <input id="box-slug" type="text" maxlength="30" placeholder="kresha">
+          </label>
+          <label class="field" style="flex:1; min-width:9rem"><span>Small line on top</span>
+            <input id="box-kicker" type="text" maxlength="40" placeholder="MC KRESHA">
+          </label>
+          <label class="field" style="flex:1; min-width:9rem"><span>Big title</span>
+            <input id="box-title" type="text" maxlength="40" placeholder="Last Chapter">
+          </label>
+          <button class="btn-mini solid" id="box-create" style="align-self:flex-end">Create</button>
+        </div>
+        <label class="field" style="margin-top:0.6rem"><span>Opening words</span>
+          <input id="box-intro" type="text" maxlength="300"
+            placeholder="A concept, a feeling, a place. Even if it is just a thought, write it down.">
+        </label>
+        <p class="form-msg" id="box-msg" style="margin-top:0.7rem"></p>
+      </details>
+      <div id="box-list"><p class="muted" style="font-size:0.9rem">Loading idea boxes...</p></div>
+    </div>
+
+    </section>
+
+    <section id="sheet-calendar" hidden>
+    <div class="panel">
+      <div class="bc-top">
+        <h2 id="bc-title" style="margin:0">Calendar</h2>
+        <div class="bc-nav">
+          <button class="btn-month" id="bc-prev" type="button" aria-label="Previous month">&larr;</button>
+          <button class="btn-month" id="bc-today" type="button">Today</button>
+          <button class="btn-month" id="bc-next" type="button" aria-label="Next month">&rarr;</button>
+          <button class="btn-mini" id="bc-refresh" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="bc-kinds" id="bc-kinds"></div>
+      <p class="muted" id="bc-status" style="font-size:0.82rem;margin-top:0.6rem;min-height:1em"></p>
+      <div class="bc-grid" id="bc-grid"></div>
+      <div id="bc-day"></div>
+    </div>
+
+    <details class="panel fold"><summary>See this in your phone's own calendar</summary>
+      <p class="how" style="margin-bottom:1rem">
+        Your shoots, booked calls and offered times in your phone's own calendar, updating by
+        themselves. Posts stay here. The link is private: anyone who has it can read your agenda,
+        so keep it to yourself, and make a new one if it ever gets out.
+      </p>
+      <div class="row" id="feed-actions">
+        <button class="btn-mini solid" id="feed-show" type="button">Show my calendar link</button>
+      </div>
+      <div id="feed-box" hidden style="margin-top:1rem;display:grid;gap:0.8rem">
+        <a class="btn-mini solid" id="feed-webcal" href="#" style="justify-self:start">Add to iPhone or Mac calendar</a>
+        <div class="row" style="align-items:center">
+          <input id="feed-url" type="text" readonly style="flex:1;min-width:12rem;padding:0.5rem 0.8rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:inherit;font-size:0.8rem">
+          <button class="btn-mini" id="feed-copy" type="button">Copy</button>
+        </div>
+        <p class="muted" style="font-size:0.8rem;line-height:1.6">
+          iPhone: tap the button above and choose Subscribe. Google Calendar: on a computer, Other
+          calendars, the plus, From URL, and paste the copied link. Changes show up within about
+          15 minutes on iPhone; Google can take several hours.
+        </p>
+        <div id="feed-renew"></div>
+      </div>
+      <p class="form-msg" id="feed-msg" style="margin-top:0.6rem"></p>
+    </details>
+    </section>
+
+    <section id="sheet-agenda" hidden>
+    <div class="panel">
+      <div id="agenda-list"><p class="muted" style="font-size:0.9rem">Loading...</p></div>
+      <div id="agenda-past" style="margin-top:1.1rem"></div>
+
+      <div id="agenda-asks" style="margin-top:1.8rem"></div>
+    </div>
+
+    <details class="panel fold" id="fold-links"><summary>Your booking links</summary>
+      <div id="agenda-main"></div>
+      <div id="agenda-invites" style="margin-top:1.8rem"></div>
+    </details>
+
+    <details class="panel fold" id="fold-hours"><summary>When people can book, and video calls</summary>
+      <div id="agenda-hours"></div>
+      <div id="agenda-slots" style="margin-top:1.8rem"></div>
+      <div class="meet-panel" style="margin-top:1.8rem" id="meet-panel" hidden>
+        <div class="meet-what"><b>Video calls</b><span class="muted" id="meet-state">Checking Zoom...</span></div>
+        <div class="row" style="flex-basis:100%;gap:0.5rem">
+          <label class="field" style="flex:1;min-width:12rem"><span>Backup link (your personal Zoom room)</span>
+            <input id="meet-link" type="url" maxlength="300" placeholder="https://us05web.zoom.us/j/...">
+          </label>
+          <button class="btn-mini solid" id="meet-save" type="button" style="align-self:flex-end">Save</button>
+        </div>
+        <p class="form-msg" id="meet-msg" style="flex-basis:100%"></p>
+      </div>
+    </details>
+
+    <!-- Codes worth free reels on the reels page, for a few days. -->
+    <details class="panel fold" id="fold-codes"><summary>Offer codes</summary>
+      <p class="how" style="margin-bottom:1rem">
+        A code worth free reels on the reels page, for a few days only. Send the code, or the
+        link that opens the page with it already applied. The booking arrives with the code on it.
+      </p>
+      <div class="row">
+        <label class="field" style="max-width:7rem"><span>Free reels</span>
+          <input id="code-free" type="number" min="1" max="5" value="1">
+        </label>
+        <label class="field" style="max-width:7rem"><span>Valid for days</span>
+          <input id="code-days" type="number" min="1" max="60" value="7">
+        </label>
+        <label class="field" style="flex:1;min-width:10rem"><span>Your own code (optional)</span>
+          <input id="code-own" type="text" maxlength="20" placeholder="leave empty for a random one">
+        </label>
+        <button class="btn-mini solid" id="code-make" style="align-self:flex-end">Make a code</button>
+      </div>
+      <p class="form-msg" id="code-msg" style="margin-top:0.7rem"></p>
+      <div id="code-list" style="margin-top:1rem"></div>
+    </details>
+
+    </section>
+
+    <section id="sheet-people" hidden>
+    <div class="panel">
+      <p class="how" style="margin-bottom:1rem">
+        Everybody who booked a call or asked to be rung, and every guest who signed in to an
+        event gallery, kept in a folder per event. One line per person, kept after the booking
+        is gone. Stored privately, never in the public repo.
+      </p>
+      <div class="row" style="align-items:flex-end">
+        <label class="field" style="flex:1;min-width:12rem"><span>Search</span>
+          <input id="people-search" type="search" placeholder="A name, a number or an email" autocomplete="off">
+        </label>
+        <button class="btn-mini" id="people-export">Export to a spreadsheet</button>
+      </div>
+      <p class="muted" id="people-count" style="font-size:0.8rem;margin-top:0.8rem"></p>
+      <div id="people-events" style="margin-top:0.6rem"></div>
+      <div id="people-list" style="margin-top:0.6rem"></div>
+    </div>
+    </section>
+
+    <section id="sheet-partners" hidden>
+    <div class="panel">
+      <p class="how" style="margin-bottom:1rem">
+        A photographer gets their own page with their name on it, to send to their clients.
+        Whoever brings a client earns 20% of what that client pays, and whoever brought
+        that partner in earns 10% of it, for the client's first 12 months. Only payments
+        marked paid on the Money sheet count.
+      </p>
+      <div class="totals" id="ref-totals" style="margin-bottom:1.4rem"></div>
+      <div class="row">
+        <label class="field" style="flex:1;min-width:10rem"><span>Their name</span>
+          <input id="ref-name" type="text" maxlength="60" placeholder="Marie">
+        </label>
+        <label class="field" style="flex:1;min-width:11rem"><span>What their client gets (optional)</span>
+          <input id="ref-discount" type="text" maxlength="40" placeholder="the first month is &euro;250 off">
+        </label>
+        <label class="field" style="flex:1;min-width:10rem"><span>Brought in by</span>
+          <select id="ref-by"><option value="">Nobody, they came to me</option></select>
+        </label>
+        <button class="btn-mini solid" id="ref-make" style="align-self:flex-end">Make their page</button>
+      </div>
+      <p class="form-msg" id="ref-msg" style="margin-top:0.7rem"></p>
+      <div id="ref-list" style="margin-top:1rem"></div>
+    </div>
+
+    </section>
+
+    <section id="sheet-files" hidden>
+    <div class="panel">
+      <div class="row">
+        <button class="btn-mini solid" id="transfer-new">New link</button>
+      </div>
+      <p class="form-msg" id="transfer-msg" style="margin-top:0.7rem"></p>
+      <div id="transfer-list" style="margin-top:1rem"></div>
+    </div>
+
+    </section>
+
+    <section id="sheet-gear" hidden>
+    <div class="panel">
+      <div class="row gear-switch">
+        <button class="bc-kind" type="button" data-gear-view="pack" aria-pressed="true">Pack</button>
+        <button class="bc-kind" type="button" data-gear-view="gear" aria-pressed="false">My gear</button>
+      </div>
+      <p class="form-msg" id="gear-status" role="status" style="margin-top:0.6rem"></p>
+      <div id="gear-body" style="margin-top:0.6rem"><p class="muted" style="font-size:0.9rem">Loading...</p></div>
+    </div>
+    </section>
+
+    <section id="sheet-links" hidden>
+    <div class="panel">
+      <div class="row">
+        <button class="btn-mini" id="links-again">Read them again</button>
+      </div>
+      <div id="link-list" style="margin-top:1rem"></div>
+    </div>
+
+    </section>
+
   </div>
 </body>
 </html>

@@ -958,6 +958,10 @@ async function bookedCalls() {
    Something with no time on it counts as over at the end of its day,
    because a shoot with no hour could still be happening. */
 function hasHappened(e) {
+  // booked calls come in the zone his hours are set to, wherever this browser is
+  if (e.kind === "call" && e.time && typeof inZone === "function") {
+    return inZone(e.date, e.time, studioTz, studioTz).ms + (e.minutes || 30) * 60000 < Date.now();
+  }
   const end = e.time
     ? new Date(e.date + "T" + e.time + ":00")
     : new Date(e.date + "T23:59:59");

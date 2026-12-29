@@ -82,6 +82,17 @@ function personRow(p) {
     </p>`;
   row.appendChild(text);
 
+  const win = document.createElement("button");
+  win.type = "button";
+  win.className = "btn-mini";
+  win.textContent = "To sales";
+  win.addEventListener("click", async () => {
+    await Desk.load();
+    showSheet("sales");
+    Sales.add({ name: p.name || "", contact: p.name || "", phone: p.phone || "", email: p.email || "" });
+  });
+  row.appendChild(win);
+
   row.appendChild(dangerButton("Remove", async () => {
     const res = await fetch(`${PEOPLE_RELAY}/people/remove`, {
       method: "POST",

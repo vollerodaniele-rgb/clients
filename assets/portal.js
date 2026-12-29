@@ -1209,7 +1209,18 @@ async function fillDelivery(month, files, counter) {
         <span class="delivery-name">${esc(f.name)}</span>
         <span class="delivery-size">${esc(readableSize(f.size))}</span>
       `;
-      files.appendChild(a);
+      if (!REEL_VIDEO.test(f.name)) { files.appendChild(a); continue; }
+
+      // a film can be watched here, and written on where something should change
+      const row = document.createElement("div");
+      row.className = "delivery-row";
+      const watch = document.createElement("button");
+      watch.type = "button";
+      watch.className = "delivery-watch";
+      watch.textContent = "Watch and comment";
+      watch.addEventListener("click", () => openFilm({ month, name: f.name, url: href(f.name) }));
+      row.append(a, watch);
+      files.appendChild(row);
     }
 
     // always, including for a single file: a row that happens to be a
@@ -1419,7 +1430,7 @@ async function setupReelsOnly(data) {
     const items = m.files.map((f) => {
       const film = REEL_VIDEO.test(f.name);
       // upright until the film says otherwise, which nearly every reel is
-      const p = { name: f.name, url: fileUrl({ month: m.month, name: f.name }),
+      const p = { name: f.name, month: m.month, url: fileUrl({ month: m.month, name: f.name }),
         kind: film ? "film" : "picture", w: film ? 1080 : 1080, h: film ? 1920 : 1350 };
       evPhotos.push(p);
       return p;
@@ -1901,6 +1912,7 @@ function buildEventBox() {
       </div>
       <div class="ev-stage" id="ev-stage"></div>
       <div class="ev-bar">
+        <button type="button" class="ev-ghost" id="ev-note" hidden>Change something</button>
         <a class="ev-get" id="ev-get" href="#">Download</a>
       </div>
     </div>
@@ -1909,6 +1921,7 @@ function buildEventBox() {
 
   $("ev-x").addEventListener("click", closeEventPhoto);
   $("ev-get").addEventListener("click", getEventPhoto);
+  $("ev-note").addEventListener("click", () => { const p = evPhotos[evAt]; closeEventPhoto(); openFilm(p); });
   $("ev-prev").addEventListener("click", () => showEventPhoto(evAt - 1));
   $("ev-next").addEventListener("click", () => showEventPhoto(evAt + 1));
   // a click on the dimmed gallery around the box closes it
@@ -1958,6 +1971,8 @@ function showEventPhoto(i) {
   if (!evHeld || evHeld.i !== i) { evHeld = null; $("ev-get").textContent = "Download"; }
   $("ev-count").textContent = (i + 1) + " / " + evPhotos.length;
   $("ev-get").href = evSrc(p);
+  // only on a client's own delivery: event guests are not asked for edits
+  $("ev-note").hidden = !(p.month && evIsFilm(p));
   $("ev-prev").disabled = i === 0;
   $("ev-next").disabled = i === evPhotos.length - 1;
   $("ev-box").hidden = false;
@@ -2069,4 +2084,97 @@ function closeEventPhoto() {
   $("ev-box").hidden = true;
   $("ev-stage").innerHTML = "";
   document.documentElement.style.overflow = "";
+}
+
+/* ============ ASKING FOR A CHANGE ============ */
+/* The film, and next to it one field. Starting to type stops the film,
+   so the note lands on the second they were looking at. */
+function openFilm({ month, name, url }) {
+  const box = document.createElement("div");
+  box.className = "ev-box film-box";
+  box.innerHTML = `
+    <div class="ev-card" role="dialog" aria-modal="true" aria-label="Watch and comment">
+      <div class="ev-top"><span class="film-name">${esc(name)}</span>
+        <button type="button" class="ev-x" aria-label="Close">&times;</button></div>
+      <div class="film-body">
+        <video controls playsinline preload="metadata"></video>
+        <div class="film-side">
+          <p class="film-how">Stop the film where something should change and write it down. We get it straight away.</p>
+          <form>
+            <label class="field"><span>At <b class="film-time">0:00</b></span>
+              <textarea rows="3" maxlength="500" placeholder="Cut this part a little shorter"></textarea></label>
+            <button class="ev-go">Send</button>
+            <p class="ev-msg" role="status"></p>
+          </form>
+          <div class="film-notes"></div>
+        </div>
+      </div>
+    </div>`;
+  const v = box.querySelector("video");
+  const area = box.querySelector("textarea");
+  const msg = box.querySelector(".ev-msg");
+  const send = box.querySelector(".ev-go");
+  const clock = (n) => Math.floor(n / 60) + ":" + String(Math.floor(n) % 60).padStart(2, "0");
+  const showTime = () => { box.querySelector(".film-time").textContent = clock(v.currentTime || 0); };
+  v.src = url;
+  v.addEventListener("timeupdate", showTime);
+  v.addEventListener("seeked", showTime);
+  v.addEventListener("error", () => { msg.textContent = "This film does not play here. Download it, and write the time in your note."; });
+  area.addEventListener("focus", () => v.pause());
+
+  const list = async () => {
+    try {
+      const res = await fetch(CONFIG.submitUrl + "/notes?client=" + encodeURIComponent(CLIENT) + "&month=" + encodeURIComponent(month) + "&name=" + encodeURIComponent(name), { cache: "no-store" });
+      if (!res.ok) return;
+      const notes = (await res.json()).notes || [];
+      const wrap = box.querySelector(".film-notes");
+      wrap.innerHTML = notes.length ? '<p class="film-how">What you asked</p>' : "";
+      for (const n of notes) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "film-note" + (n.done ? " done" : "");
+        b.innerHTML = "<b>" + clock(n.at) + "</b><span>" + esc(n.text) + (n.done ? " <i>Done</i>" : "") + "</span>";
+        b.addEventListener("click", () => { v.pause(); v.currentTime = n.at; });
+        wrap.appendChild(b);
+      }
+    } catch { /* writing still works without the list */ }
+  };
+
+  box.querySelector("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = area.value.trim();
+    if (!text) { msg.textContent = "Write what should change first."; area.focus(); return; }
+    send.disabled = true;
+    msg.textContent = "Sending...";
+    try {
+      const res = await fetch(CONFIG.submitUrl + "/note", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client: CLIENT, month, name, at: v.currentTime || 0, text })
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      area.value = "";
+      msg.textContent = "Sent. We will look at it.";
+      list();
+    } catch (err) {
+      console.error("note failed:", err);
+      msg.textContent = "Could not send that. Try again in a minute.";
+    } finally { send.disabled = false; }
+  });
+
+  const close = () => {
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
+    box.remove();
+    removeEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "";
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  box.querySelector(".ev-x").addEventListener("click", close);
+  // a half written note is not thrown away by a tap beside the box
+  box.addEventListener("click", (e) => { if (e.target === box && !area.value.trim()) close(); });
+  addEventListener("keydown", onKey);
+  document.body.appendChild(box);
+  document.documentElement.style.overflow = "hidden";
+  list();
 }

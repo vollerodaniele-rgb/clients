@@ -272,6 +272,7 @@ async function createProposal() {
     msg.innerHTML = `Ready in about a minute at <b>${escHtml(PROPOSAL_SITE + "/p/" + slug + "/")}</b> &middot; ` +
       `<a href="proposal.html#${encodeURIComponent(slug)}">edit the wording</a>`;
 
+    if (window.Sales) Sales.sent("proposal", client, slug);
     for (const id of ["prop-client", "prop-sub", "prop-p1", "prop-p2", "prop-p3"]) $(id).value = "";
     loadProposals();
   } catch (err) {

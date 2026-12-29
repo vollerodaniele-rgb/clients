@@ -262,12 +262,13 @@ function clientCard({ name, plan, requests }) {
     <div class="client-links">
       <a class="btn-mini solid" href="../${name}/admin.html">Edit</a>
       <a class="btn-mini" href="../${name}/">Portal</a>
-      ${isProject || isEvent ? "" : `<a class="btn-mini" href="../${name}/#posts">Plan</a>`}
+      <details class="more"><summary class="btn-mini">More</summary><div class="more-body"></div></details>
     </div>
     <p class="form-msg card-msg"></p>
   `;
 
-  const links = card.querySelector(".client-links");
+  const links = card.querySelector(".more-body");
+  if (!isProject && !isEvent) links.insertAdjacentHTML("beforeend", `<a class="btn-mini" href="../${name}/#posts">Posting plan</a>`);
   links.appendChild(messageButton("portal", {
     name: plan.name || name,
     url: `${location.origin}/${name}/`

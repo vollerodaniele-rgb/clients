@@ -135,6 +135,7 @@ async function createIdea() {
 
     msg.innerHTML = `Ready in about a minute at <b>${escHtml(location.origin + "/i/" + slug + "/")}</b> &middot; ` +
       `<a href="idea.html#${encodeURIComponent(slug)}">fill it in</a>`;
+    if (window.Sales) Sales.sent("idea", client, slug);
     $("idea-client").value = "";
     $("idea-format").value = "";
     loadIdeas();
