@@ -1403,6 +1403,31 @@ const shortDay = (value) => {
 let byDay = new Map();
 let picked = null;
 
+/* The studio's hours can be in another zone than the visitor's. Every
+   time is shown in the visitor's own zone; srcOf remembers the studio's
+   original, because that is what the relay books. */
+const HERE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+let srcOf = new Map();
+
+function wallParts(ts, tz) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+  }).formatToParts(new Date(ts));
+  return Object.fromEntries(parts.map((x) => [x.type, x.value]));
+}
+
+function toHere(slot, there) {
+  const wall = Date.parse(slot.date + "T" + slot.time + ":00Z");
+  const offset = (ts) => {
+    const w = wallParts(ts, there);
+    return Date.UTC(+w.year, +w.month - 1, +w.day, +w.hour, +w.minute) - ts;
+  };
+  // twice, because the offset depends on the instant being looked for
+  const at = wall - offset(wall - offset(wall));
+  const h = wallParts(at, HERE);
+  return { date: h.year + "-" + h.month + "-" + h.day, time: h.hour + ":" + h.minute };
+}
+
 function drawDays() {
   /* Nine is as long a list of days as a phone should carry. The dates
      are wide enough that they land two to a row there, so the tenth
@@ -1428,14 +1453,22 @@ function drawHours(day) {
    form still sends, as a request for a time, rather than dead ending. */
 async function loadTimes(keepMessage) {
   try {
-    const res = await fetch(RELAY + "/call/slots", { cache: "no-store" });
+    const [res, info] = await Promise.all([
+      fetch(RELAY + "/call/slots", { cache: "no-store" }),
+      fetch(RELAY + "/call/video", { cache: "no-store" }).then((r) => r.json())
+    ]);
     if (!res.ok) throw new Error("relay " + res.status);
     const data = await res.json();
+    const there = info.tz || "Europe/Brussels";
+    const shifted = !!HERE && HERE !== there;
 
     byDay = new Map();
+    srcOf = new Map();
     for (const slot of data.slots || []) {
-      if (!byDay.has(slot.date)) byDay.set(slot.date, []);
-      byDay.get(slot.date).push(slot.time);
+      const shown = shifted ? toHere(slot, there) : slot;
+      srcOf.set(shown.date + " " + shown.time, { date: slot.date, time: slot.time });
+      if (!byDay.has(shown.date)) byDay.set(shown.date, []);
+      byDay.get(shown.date).push(shown.time);
     }
     picked = null;
 
@@ -1449,6 +1482,7 @@ async function loadTimes(keepMessage) {
     if (!keepMessage) {
       $("call-hint").textContent = "Pick a day, then an hour" +
         (data.minutes ? ". " + data.minutes + " minutes" : "") +
+        (shifted ? ". Times are in your own time (" + HERE.split("/").pop().replace(/_/g, " ") + ")" : "") +
         ". The time is held the moment you send this.";
     }
     drawDays();
@@ -1544,7 +1578,12 @@ form.addEventListener("submit", async (event) => {
     // the package itself, so it can become a client without retyping
     reels: { count, day: date, place: about, price: PRICE }
   };
-  if (picked) { body.date = picked.date; body.time = picked.time; }
+  if (picked) {
+    const src = srcOf.get(picked.date + " " + picked.time) || picked;
+    body.date = src.date;
+    body.time = src.time;
+    body.guestTz = HERE;
+  }
 
   try {
     const res = await fetch(RELAY + (picked ? "/call/book" : "/call/back"), {
