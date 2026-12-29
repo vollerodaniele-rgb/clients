@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Read and sign | Noir au Noir</title>
+<link rel="stylesheet" href="../assets/paper.css?v=1">
+<style>
+@font-face { font-family: Satoshi; font-weight: 400; src: url(../assets/fonts/satoshi-400.woff2) format("woff2"); }
+@font-face { font-family: Satoshi; font-weight: 500; src: url(../assets/fonts/satoshi-500.woff2) format("woff2"); }
+@font-face { font-family: Satoshi; font-weight: 700; src: url(../assets/fonts/satoshi-700.woff2) format("woff2"); }
+:root { --dim: rgba(242,242,242,.68); --line: rgba(255,255,255,.16); --glass: rgba(255,255,255,.055); }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+[hidden] { display: none !important; }
+html { background: #000; color-scheme: dark; }
+body { min-height: 100vh; color: #F2F2F2; font: 400 1.05rem/1.55 Satoshi, system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: radial-gradient(60rem 34rem at 78% -12rem, rgba(255,255,255,.13), transparent) no-repeat #000; }
+button, input { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+main { width: min(46rem, 100%); margin: 0 auto; padding: 1.6rem 1.25rem 5rem; outline: none; }
+.mark { font-size: .74rem; font-weight: 700; letter-spacing: .36em; }
+h1 { font-weight: 500; font-size: clamp(2rem, 7.4vw, 3.1rem); letter-spacing: -.035em; line-height: 1.08; margin: 2.4rem 0 1rem; text-wrap: balance; }
+h2.step { font-weight: 500; font-size: 1.5rem; letter-spacing: -.02em; margin: 2.8rem 0 .9rem; }
+.dim { color: var(--dim); }
+.pane { border: 1px solid var(--line); background: var(--glass); border-radius: 16px; padding: 1.2rem 1.3rem; margin-top: 1.4rem; box-shadow: 0 1px 0 rgba(255,255,255,.14) inset; }
+.pane ul { list-style: none; } .pane li { padding: .55rem 0; border-top: 1px solid rgba(255,255,255,.1); } .pane li:first-child { border: 0; padding-top: 0; } .pane li:last-child { padding-bottom: 0; }
+.field { display: block; margin-top: 1.1rem; } .field span { display: block; font-weight: 500; margin-bottom: .4rem; }
+.field input { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); font-size: 1.05rem; } .field input:focus { outline: none; border-color: #fff; }
+::placeholder { color: rgba(242,242,242,.5); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; } @media (max-width: 34rem) { .two { grid-template-columns: 1fr; } }
+.pick { display: flex; flex-wrap: wrap; gap: .6rem; } .pick button { padding: .7rem 1.2rem; border-radius: 99px; border: 1px solid var(--line); background: var(--glass); } .pick [aria-checked=true] { background: #F2F2F2; color: #000; font-weight: 500; }
+.pad { position: relative; margin-top: .6rem; background: #F2F2F2; border-radius: 14px; overflow: hidden; } .pad canvas { display: block; width: 100%; height: 12rem; touch-action: none; cursor: crosshair; }
+.pad i { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 2.6rem; border-bottom: 1px solid #999; pointer-events: none; }
+.pad-acts { display: flex; gap: 1.4rem; margin-top: .3rem; } .link { text-decoration: underline; text-underline-offset: 3px; color: var(--dim); padding: .6rem 0; } .link:hover { color: #fff; }
+.tick { display: flex; gap: .85rem; align-items: flex-start; margin-top: 1.8rem; cursor: pointer; } .tick input { flex: none; width: 1.5rem; height: 1.5rem; accent-color: #F2F2F2; }
+.go { display: inline-block; background: #F2F2F2; color: #000; font-weight: 700; padding: .95rem 2rem; border-radius: 99px; margin-top: 1.6rem; } .go:hover { background: #fff; } .go:disabled { opacity: .5; }
+.go.quiet { background: var(--glass); color: #F2F2F2; border: 1px solid var(--line); margin-left: .5rem; }
+#msg { margin-top: 1rem; font-weight: 500; min-height: 1.6em; } .small { font-size: .9rem; margin-top: 1.4rem; }
+.jump { margin-top: 1.2rem; display: inline-block; color: #F2F2F2; }
+</style>
+</head>
+<body>
+<main id="page" tabindex="-1"><p class="mark">NOIR AU NOIR</p><p class="dim" style="margin-top:2.4rem" role="status">Opening the form...</p></main>
+<script src="../assets/paper.js?v=1"></script>
+<script>
+const RELAY = "https://kresha-idea-box.vollerodaniele.workers.dev";
+const ID = decodeURIComponent(location.hash.slice(1)), page = document.getElementById("page");
+const esc = (s) => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML.replace(/"/g, "&quot;"); };
+const $ = (id) => document.getElementById(id);
+const newId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, "0")).join("");
+let form = null, dirty = false;
+addEventListener("hashchange", () => location.reload());
+addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+
+// a connection that hangs must end in a message, not in a dead button
+async function ask(path, options) {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 30000);
+  try { const r = await fetch(RELAY + path, { ...options, signal: stop.signal, cache: "no-store" }); return { status: r.status, ok: r.ok, body: await r.json().catch(() => ({})) }; } finally { clearTimeout(t); }
+}
+
+function plain(title, text, again) {
+  page.innerHTML = '<p class="mark">NOIR AU NOIR</p><h1>' + esc(title) + '</h1><p class="dim">' + esc(text) + "</p>" + (again ? '<button class="go" type="button" id="again">Try again</button>' : "");
+  if (again) $("again").onclick = open_;
+}
+
+async function open_() {
+  if (!ID) return plain("This page needs your link", "Open the full link you got from Noir au Noir.");
+  try {
+    const got = await ask("/paper?id=" + encodeURIComponent(ID));
+    if (got.status === 410) return plain("This form is closed", "Signing is no longer possible. Ask Noir au Noir for a new link.");
+    if (got.status === 404) return plain("We cannot find this form", "Check that you opened the full link, or ask Noir au Noir for a new one.");
+    if (!got.ok || !got.body.form) throw new Error("status " + got.status);
+    form = got.body.form; draw();
+  } catch (err) { console.error("could not open the form:", err); plain("The form did not open", "Check your internet connection and try again.", true); }
+}
+
+/* Drawn with a finger, a pen or a mouse. The strokes are kept, so turning
+   the phone does not wipe them. Typing the name works too. */
+function pad(holder, label, nameOf) {
+  holder.innerHTML = '<div class="pad"><canvas role="img" aria-label="' + esc(label) + '. Draw here, or use Type it instead."></canvas><i></i></div><div class="pad-acts"><button type="button" class="link">Clear</button><button type="button" class="link">Type it instead</button></div>';
+  const c = holder.querySelector("canvas"), x = c.getContext("2d"), [clear, type] = holder.querySelectorAll("button");
+  let strokes = [], typed = "", now = null;
+  const paint = (to = x, w = c.clientWidth, h = c.clientHeight) => {
+    if (to === x) { const r = Math.max(2, devicePixelRatio || 1); c.width = w * r; c.height = h * r; x.scale(r, r); }
+    to.strokeStyle = to.fillStyle = "#111"; to.lineWidth = 2.6; to.lineCap = to.lineJoin = "round";
+    if (typed) { let size = 46; do { to.font = "italic 400 " + size + "px Georgia, serif"; size -= 2; } while (to.measureText(typed).width > w - 40 && size > 12); to.fillText(typed, 20, h - 50); }
+    for (const s of strokes) { to.beginPath(); s.forEach(([a, b], i) => i ? to.lineTo(a * w, b * h) : to.moveTo(a * w, b * h)); if (s.length === 1) to.lineTo(s[0][0] * w + .1, s[0][1] * h); to.stroke(); }
+  };
+  const at = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  c.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); typed = ""; now = [at(e)]; strokes.push(now); dirty = true; try { c.setPointerCapture(e.pointerId); } catch { /* still draws */ } paint(); };
+  c.onpointermove = (e) => { if (!now) return; now.push(at(e)); paint(); };
+  c.onpointerup = c.onpointercancel = () => { now = null; };
+  clear.onclick = () => { strokes = []; typed = ""; paint(); };
+  type.onclick = () => { const n = nameOf(); if (!n) { $("msg").textContent = "Fill in the name first."; return; } strokes = []; typed = n; dirty = true; paint(); };
+  addEventListener("resize", () => c.isConnected && paint()); paint();
+  return {
+    // one dot is not a signature
+    empty: () => !typed && strokes.reduce((n, s) => n + s.length, 0) < 6,
+    png: () => { const o = document.createElement("canvas"), w = c.clientWidth, h = c.clientHeight, k = Math.min(2, 900 / w); o.width = w * k; o.height = h * k; const t = o.getContext("2d"); t.scale(k, k); paint(t, w, h); return o.toDataURL("image/png"); }
+  };
+}
+
+function draw() {
+  const k = Paper.KINDS[form.kind] || Paper.KINDS.camera, camera = form.kind === "camera", id = newId();
+  let adult = camera ? null : true;
+  page.innerHTML = `<p class="mark">NOIR AU NOIR</p><h1>${esc(form.title)}</h1>
+    <p class="dim">${esc([form.project, form.place, form.date].filter(Boolean).join(" · "))}</p>
+    <div class="pane"><ul>${(form.points || []).map((p) => "<li>" + esc(p) + "</li>").join("")}</ul></div>
+    <p class="dim small">This is only a short summary. The full agreement below is what you sign.</p>
+    <a class="link jump" href="#" id="to-sign">Go to the signature</a>
+    <h2 class="step">The full agreement</h2><div id="doc"></div>
+    <h2 class="step" id="sign" tabindex="-1">Your details</h2>
+    <form id="f" novalidate>
+      <label class="field"><span>Full legal name</span><input id="name" autocomplete="name" maxlength="80"></label>
+      <div class="two"><label class="field"><span>${esc(k.role)}</span><input id="role" maxlength="60" placeholder="${esc(k.roleHint)}"></label>
+      ${k.company ? `<label class="field"><span>${esc(k.company)}</span><input id="company" autocomplete="organization" maxlength="80"></label>` : ""}</div>
+      <div class="two"><label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" maxlength="120"></label>
+      <label class="field"><span>Phone</span><input id="phone" type="tel" autocomplete="tel" maxlength="30"></label></div>
+      ${camera ? '<div class="field"><span id="age-l">How old are you?</span><div class="pick" role="radiogroup" aria-labelledby="age-l"><button type="button" role="radio" aria-checked="false" data-a="1">18 or older</button><button type="button" role="radio" aria-checked="false" data-a="">Under 18</button></div></div>' : ""}
+      <h2 class="step">Your signature</h2><div id="pad"></div>
+      <div id="young" hidden><h2 class="step">Parent or legal guardian</h2><p class="dim">Because you are under 18, a parent or guardian signs here too.</p>
+        <label class="field"><span>Their full legal name</span><input id="guardian" maxlength="80"></label><div id="pad2" style="margin-top:1rem"></div></div>
+      <input id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label class="tick"><input type="checkbox" id="agree"><span>I have read the full agreement and I agree to it.</span></label>
+      <button class="go" id="send">Sign</button><p id="msg" role="status"></p>
+      <p class="dim small">Your name, contact details and signature are kept by Noir au Noir as proof of this agreement and used for nothing else. Questions: info@noiraunoir.com</p>
+    </form>`;
+  $("doc").appendChild(Paper.sheet(form));
+  $("to-sign").onclick = (e) => { e.preventDefault(); $("sign").scrollIntoView(); $("sign").focus({ preventScroll: true }); };
+  const val = (i) => $(i) ? $(i).value.trim() : "";
+  const mine = pad($("pad"), "Your signature", () => val("name")); let theirs = null;
+  $("f").addEventListener("input", () => { dirty = true; });
+  for (const b of document.querySelectorAll("[data-a]")) b.onclick = () => {
+    adult = !!b.dataset.a; for (const o of document.querySelectorAll("[data-a]")) o.setAttribute("aria-checked", o === b);
+    $("young").hidden = adult; if (!adult && !theirs) theirs = pad($("pad2"), "Signature of the parent or guardian", () => val("guardian"));
+  };
+  $("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const stop = (text, where) => { $("msg").textContent = text; if (where) { where.scrollIntoView({ block: "center" }); if (where.focus) where.focus({ preventScroll: true }); } };
+    if (val("name").length < 2) return stop("Fill in your full name.", $("name"));
+    if (!val("role")) return stop("Fill in your role.", $("role"));
+    if (!val("email") && !val("phone")) return stop("Fill in an email address or a phone number.", $("email"));
+    if (val("email") && !/^\S+@\S+\.\S+$/.test(val("email"))) return stop("Check your email address.", $("email"));
+    if (adult === null) return stop("Choose your age.", document.querySelector("[data-a]"));
+    if (mine.empty()) return stop("Put your signature in the box.", $("pad"));
+    if (!adult && val("guardian").length < 2) return stop("Fill in the name of the parent or guardian.", $("guardian"));
+    if (!adult && theirs.empty()) return stop("The parent or guardian signs here too.", $("pad2"));
+    if (!$("agree").checked) return stop("Tick the box to say you read it and agree.", $("agree"));
+    const signed = { id, adult, person: { name: val("name"), role: val("role"), company: val("company"), email: val("email"), phone: val("phone") }, guardian: adult ? "" : val("guardian"), ink: mine.png(), guardianInk: adult ? "" : theirs.png() };
+    $("send").disabled = true; stop("Sending...");
+    try {
+      // the same id on a second try, so nobody is stored twice; plain text, so no permission round is needed
+      const got = await ask("/paper/sign", { method: "POST", body: JSON.stringify({ ...signed, form: form.id, agree: true, website: val("website") }) });
+      if (got.status === 410) return stop("This form was closed in the meantime. Ask Noir au Noir for a new link.");
+      if (got.status === 400) return stop("Something is missing: " + (got.body.error || "check the form") + ".");
+      if (!got.ok) throw new Error("status " + got.status);
+      dirty = false; thanks({ ...signed, at: got.body.at || new Date().toISOString() });
+    } catch (err) { console.error("signing failed:", err); stop("That did not go through. Nothing is lost, check your connection and press Sign again."); }
+    finally { if ($("send")) $("send").disabled = false; }
+  };
+}
+
+function thanks(signed) {
+  const first = signed.person.name.split(/\s+/)[0];
+  page.innerHTML = `<p class="mark">NOIR AU NOIR</p><h1>Signed. Thank you, ${esc(first)}</h1><p class="dim">Noir au Noir has your signed agreement. Keep a copy for yourself: choose Save as PDF in the window that opens.</p>
+    <button class="go" type="button" id="copy">Save a copy</button><button class="go quiet" type="button" id="next">Next person</button><div id="doc" style="margin-top:2.4rem"></div>`;
+  const paper = Paper.sheet(form, signed); $("doc").appendChild(paper);
+  $("copy").onclick = () => Paper.print(paper, form.title + ", " + signed.person.name);
+  $("next").onclick = () => { draw(); scrollTo(0, 0); };
+  scrollTo(0, 0); page.focus({ preventScroll: true });
+}
+open_();
+</script>
+</body>
+</html>

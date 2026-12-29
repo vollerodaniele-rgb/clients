@@ -29,6 +29,8 @@ const SHEETS = [
   { id: "agenda", name: "Calls", title: "Calls", sub: "Who you speak to, and the times people can pick.",
     act: { label: "Copy booking link", run: (btn) => copyBookingLink(btn) } },
   { id: "day", name: "Shoot day", title: "Shoot day", sub: "Everything for one shoot on one screen: where, when, who, the shots." },
+  { id: "paper", name: "Paperwork", title: "Paperwork", sub: "Permission to film a place or a person, and NDAs. Signed on a phone.",
+    act: { label: "New form", run: () => Papers.add() } },
   { id: "gear", name: "Gear", title: "Gear", sub: "Tick it off before you leave." },
   { id: "money", name: "Money", title: "Money", sub: "What came in and what is still open." },
   { id: "links", name: "All links", title: "All links", sub: "Every address you have, ready to copy." },
@@ -40,7 +42,7 @@ const PLACES = [
   { id: "today", name: "Today", sheets: ["today"] },
   { id: "clients", name: "Clients", sheets: ["clients", "notes", "files", "boxes"] },
   { id: "sales", name: "Sales", sheets: ["sales", "proposals", "people", "partners"] },
-  { id: "calendar", name: "Calendar", sheets: ["calendar", "agenda", "day", "gear"] },
+  { id: "calendar", name: "Calendar", sheets: ["calendar", "agenda", "day", "paper", "gear"] },
   { id: "money", name: "Money", sheets: ["money"] },
   { id: "settings", name: "Settings", sheets: ["links", "key"] }
 ];
@@ -67,6 +69,7 @@ const MENU_ICONS = {
   today: '<path d="M4 11.2L12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/>',
   sales: '<path d="M4 5h16l-6 7.5V19l-4 1.8v-8.3z"/>',
   day: '<rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M3.8 9.3L19.5 5M7.5 8.3l2-3M12.3 7l2-3"/>',
+  paper: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 9h5M9 12h6"/><path d="M8.8 17c1.2-2 2-2 2.2-.6.2 1 1 .8 1.6 0 .5-.6 1.300-.4 2.600.2"/>',
   notes: '<path d="M4 5.5h16v11h-9l-4 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   gear: '<rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3.5 13h17M12 11.5v3"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',

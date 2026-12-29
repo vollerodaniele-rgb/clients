@@ -21,9 +21,13 @@
       room.rel = "stylesheet";
       room.href = "../assets/room.css?t=" + stamp;
       here.parentNode.insertBefore(room, here);
+      var paper = document.createElement("link");
+      paper.rel = "stylesheet";
+      paper.href = "../assets/paper.css?t=" + stamp;
+      here.parentNode.insertBefore(paper, here);
       // lock.js after dashboard.js, which is where the key name and the
       // unlock switch live, and before sheets.js, which is what it holds
-      ["dashboard.js", "lock.js", "proposals.js", "ideas.js", "boxes.js", "transfers.js", "agenda.js", "calendar.js", "people.js", "usage.js", "links.js", "gear.js", "meet.js", "sheets.js", "desk.js", "sales.js", "shootday.js", "drop.js"].forEach(function (file) {
+      ["dashboard.js", "lock.js", "proposals.js", "ideas.js", "boxes.js", "transfers.js", "agenda.js", "calendar.js", "people.js", "usage.js", "links.js", "gear.js", "meet.js", "sheets.js", "desk.js", "sales.js", "paper-texts.js", "paper.js", "papers.js", "shootday.js", "drop.js"].forEach(function (file) {
         var js = document.createElement("script");
         js.src = "../assets/" + file + "?t=" + stamp;
         js.async = false;
@@ -257,6 +261,7 @@
 
     <section id="sheet-sales" hidden><div id="sales-body"><p class="muted">Reading...</p></div></section>
     <section id="sheet-day" hidden><div id="day-body"><p class="muted">Reading...</p></div></section>
+    <section id="sheet-paper" hidden><div id="paper-body"><p class="muted">Reading...</p></div></section>
     <section id="sheet-notes" hidden>
       <p class="form-msg" id="notes-msg" role="status"></p>
       <div id="notes-list"><p class="muted">Reading...</p></div>

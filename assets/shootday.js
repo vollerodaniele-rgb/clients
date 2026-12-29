@@ -25,7 +25,7 @@ window.ShootDay = (() => {
       }));
       shoots = all.filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
     } catch (err) { console.error("shoot day failed:", err); failed = err.message; shoots = []; }
-    await Promise.all([loadContacts(), Desk.load(), gear || !hasKey() ? null : loadGear()]);
+    await Promise.all([loadContacts(), Desk.load(), hasKey() ? Papers.load() : null, gear || !hasKey() ? null : loadGear()]);
     draw();
   }
 
@@ -168,6 +168,21 @@ window.ShootDay = (() => {
     }
     box.appendChild(g);
 
+    // who signed, and the forms still to make for this shoot
+    const w = document.createElement("div");
+    w.className = "panel";
+    w.innerHTML = "<h2>Paperwork</h2>";
+    const key = s.slug + "-" + s.date;
+    for (const [kind, what] of [["place", "Permission for the place"], ["camera", "People on camera"]]) {
+      const f = Papers.forShoot(key).find((x) => x.kind === kind);
+      const row = document.createElement("div");
+      row.className = "need";
+      row.innerHTML = `<div class="need-what"><b>${what}</b><span>${f ? Papers.many(f.signed.length) : "No form yet"}</span></div><div class="need-acts"></div>`;
+      row.lastChild.appendChild(f ? deskButton("Open", () => Papers.open(f.id)) : deskButton("Make it", () => Papers.add({ kind, shoot: key, project: s.name, place: n.location || "", date: new Date(s.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) })));
+      w.appendChild(row);
+    }
+    box.appendChild(w);
+
     // what only he needs to know
     const more = document.createElement("div");
     more.className = "panel";
@@ -198,6 +213,7 @@ window.ShootDay = (() => {
   onReady(() => {
     if (!document.getElementById("day-body")) return;
     Desk.onChange(() => { if (shoots) draw(); });
+    Papers.onChange(() => { if (shoots) draw(); });
     whenSheet("day", () => { draw(); load(); });
     document.addEventListener("sheet", (e) => { if (e.detail === "day" && shoots) draw(); });
   });
