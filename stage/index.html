@@ -231,7 +231,8 @@ function overview() {
     make("label", { className: "sure" }, sure, make("span", {}, "Noir au Noir mag deze antwoorden gebruiken om mijn stage en mijn pagina voor te bereiden. Ik zie de pagina eerst, voor iemand anders ze ziet.")), msg);
 }
 
-/* a connection that hangs must end in a message, not in a dead button */
+/* A connection that hangs must end in a message, not in a dead button.
+   Sent as plain text on purpose: that needs no permission round first. */
 async function post(url, options, seconds) {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), seconds * 1000);
   try { return await fetch(url, { ...options, method: "POST", signal: stop.signal }); } finally { clearTimeout(t); }
@@ -246,11 +247,11 @@ async function send() {
   try {
     if (!PREVIEW) {
       const answers = PARTS.flatMap((p) => p.q.map((q) => ({ id: q.id, part: p.name, q: q.t, a: said(q) })));
-      const res = await post(RELAY + "/intake", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: KEY, id: state.id, answers }) }, 30);
+      const res = await post(RELAY + "/intake", { body: JSON.stringify({ key: KEY, id: state.id, answers }) }, 30);
       if (!res.ok) throw new Error(res.status === 403 ? "link" : String(res.status));
       state.sent = true; keep();
       while (files.length) { const f = files[0]; msg.textContent = f.name + " versturen...";
-        const up = await post(RELAY + "/intake/file?" + new URLSearchParams({ key: KEY, id: state.id, name: cleanName(f.name) }), { body: f }, 180); if (!up.ok) throw new Error("file"); files.shift(); }
+        const up = await post(RELAY + "/intake/file?" + new URLSearchParams({ key: KEY, id: state.id, name: cleanName(f.name) }), { body: new Blob([f]) }, 180); if (!up.ok) throw new Error("file"); files.shift(); }
     }
     thanks();
   } catch (e) {
