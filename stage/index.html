@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Jouw stage bij Noir au Noir</title>
+<style>
+@font-face { font-family: Satoshi; font-weight: 400; src: url(../assets/fonts/satoshi-400.woff2) format("woff2"); }
+@font-face { font-family: Satoshi; font-weight: 500; src: url(../assets/fonts/satoshi-500.woff2) format("woff2"); }
+@font-face { font-family: Satoshi; font-weight: 700; src: url(../assets/fonts/satoshi-700.woff2) format("woff2"); }
+:root { --ink: #F2F2F2; --dim: rgba(242,242,242,.66); --line: rgba(255,255,255,.14); --glass: rgba(255,255,255,.055); }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+[hidden] { display: none !important; }
+html { background: #000; color-scheme: dark; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink); font: 400 1.06rem/1.5 Satoshi, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(60rem 34rem at 78% -12rem, rgba(255,255,255,.13), transparent) no-repeat #000; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 9vw, 4.4rem); }
+h2 { font-size: clamp(2rem, 6.4vw, 3rem); }
+.col { width: min(43rem, 100%); margin: 0 auto; padding: 0 1.25rem; }
+header { position: sticky; top: 0; z-index: 5; background: rgba(8,8,10,.72); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-bottom: 1px solid var(--line); }
+header .col { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: .95rem; padding-bottom: .95rem; font-size: .92rem; }
+.mark { letter-spacing: .2em; font-size: .78rem; font-weight: 500; white-space: nowrap; }
+#where { color: var(--dim); white-space: nowrap; }
+#bar { height: 2px; background: #fff; transform-origin: 0 0; transform: scaleX(0); transition: transform .35s; margin-bottom: -1px; }
+main { flex: 1; padding: clamp(2rem, 7vw, 4rem) 0 8.5rem; }
+.lead { color: var(--dim); font-size: 1.15rem; margin-top: 1rem; max-width: 34rem; }
+.q { display: block; margin-top: 2.3rem; border: 0; }
+.q > .t { display: block; font-weight: 500; font-size: 1.12rem; }
+.q > .h { display: block; color: var(--dim); font-size: .96rem; margin-top: .15rem; }
+.q em { font-style: normal; font-weight: 400; color: var(--dim); font-size: .92rem; }
+.q input:not([type=file]), .q textarea { width: 100%; margin-top: .7rem; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); font-size: 1.06rem; }
+.q textarea { resize: vertical; min-height: 7rem; line-height: 1.5; }
+.q input:focus, .q textarea:focus { outline: none; border-color: #fff; background: rgba(255,255,255,.09); }
+::placeholder { color: rgba(242,242,242,.5); }
+.q.miss input, .q.miss textarea { border-color: #fff; }
+.err { margin-top: .5rem; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+.chips button { min-height: 2.9rem; padding: .55rem 1.1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--glass); text-align: left; line-height: 1.25; transition: background .15s, color .15s; }
+.chips button:hover { border-color: rgba(255,255,255,.5); }
+.chips [aria-pressed=true], .chips [aria-checked=true] { background: #F2F2F2; color: #000; border-color: #F2F2F2; font-weight: 500; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.1rem; }
+.drop { display: block; margin-top: .8rem; padding: 1.9rem 1.2rem; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.34); text-align: center; cursor: pointer; background: var(--glass); }
+.drop.over, .drop:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+.drop:focus-within { outline: 2px solid #fff; outline-offset: 3px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop span { color: var(--dim); display: block; font-size: .95rem; }
+.files { list-style: none; } .files li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.link { text-decoration: underline; text-underline-offset: 3px; color: var(--dim); padding: .5rem 0; } .link:hover { color: #fff; }
+.tell { margin-top: 1.8rem; padding: 1.1rem 1.25rem; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset; }
+.tell strong { font-weight: 500; }
+.steps { list-style: none; margin: 2rem 0 0; border-top: 1px solid var(--line); }
+.steps li button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.steps li button span { color: var(--dim); white-space: nowrap; font-size: .95rem; } .steps li button:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+.sure { display: flex; gap: .85rem; align-items: flex-start; margin-top: 1.8rem; cursor: pointer; }
+.sure input { flex: none; width: 1.45rem; height: 1.45rem; margin-top: .05rem; accent-color: #F2F2F2; }
+nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; background: rgba(8,8,10,.78); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+nav .col { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .85rem; padding-bottom: .85rem; }
+.go { background: #F2F2F2; color: #000; font-weight: 700; padding: .85rem 1.7rem; border-radius: 99px; min-height: 3rem; } .go:hover { background: #fff; } .go:disabled { opacity: .5; cursor: default; }
+.back { padding: .85rem 1.1rem; border-radius: 99px; color: var(--dim); } .back:hover { color: #fff; }
+#saved { color: var(--dim); font-size: .92rem; }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><div class="col"><span class="mark">NOIR AU NOIR</span><span id="where"></span></div><div id="bar"></div></header>
+<main><div class="col" id="page" tabindex="-1" style="outline:none"></div></main>
+<nav hidden><div class="col"><button class="back" id="back" type="button">Terug</button><span id="saved" role="status"></span><button class="go" id="next" type="button">Volgende</button></div></nav>
+<script>
+const RELAY = "https://kresha-idea-box.vollerodaniele.workers.dev";
+const PREVIEW = !!window.STAGE_PREVIEW;   // the example that is shown before it goes live
+const KEY = PREVIEW ? "voorbeeld" : decodeURIComponent(location.hash.slice(1));
+const SKILLS = ["Marktonderzoek", "Verkopen", "Bellen", "Mails schrijven", "Social media", "Cijfers en Excel", "Strategie", "Presenteren", "Design", "Video", "Events organiseren", "AI-tools", "Netwerken", "Plannen"];
+
+/* type: text, long, date, one (one answer), many (more answers), files.
+   Every question has an id that stays the same, because the page that is
+   built later is filled from these ids. */
+const PARTS = [
+  { name: "Over jou", lead: "Wie ben je en hoe bereiken we je?", q: [
+    { id: "naam", t: "Voor- en achternaam", need: 1, auto: "name" },
+    { id: "mail", t: "E-mail", need: 1, kind: "email", auto: "email", half: 1 }, { id: "tel", t: "Telefoon", kind: "tel", auto: "tel", half: 1 },
+    { id: "woonplaats", t: "Waar woon je?", hold: "Gent", half: 1 }, { id: "linkedin", t: "LinkedIn of website", hold: "linkedin.com/in/...", half: 1 },
+    { id: "talen", t: "Welke talen spreek je vlot?", type: "many", of: ["Nederlands", "Frans", "Engels", "Duits", "Italiaans", "Spaans"], other: 1 },
+    { id: "vervoer", t: "Hoe verplaats je je?", type: "many", of: ["Auto", "Fiets", "Openbaar vervoer"] } ] },
+  { name: "Je school", lead: "Zo weten we voor wie de pagina ook moet kloppen.", q: [
+    { id: "school", t: "Welke school?", need: 1, half: 1 }, { id: "richting", t: "Opleiding en afstudeerrichting", half: 1 },
+    { id: "naamstage", t: "Hoe noemt je school deze stage?", h: "De officiële naam van het vak of project.", hold: "Intrapreneurship project" },
+    { id: "begeleider", t: "Naam van je begeleider op school", half: 1 }, { id: "begeleidermail", t: "E-mail van je begeleider", kind: "email", half: 1 },
+    { id: "uitleg", t: "Wat is de opdracht, in jouw woorden?", h: "Leg het uit alsof je het aan een vriend vertelt.", type: "long" } ] },
+  { name: "Wanneer en waar", lead: "Schat gerust als je iets nog niet zeker weet.", q: [
+    { id: "start", t: "Startdatum", type: "date", half: 1 }, { id: "einde", t: "Einddatum", type: "date", half: 1 },
+    { id: "dagen", t: "Hoeveel dagen per week?", type: "one", of: ["1", "2", "3", "4", "5", "Wisselt"] },
+    { id: "welkedagen", t: "Welke dagen kun je meestal?", type: "many", of: ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"] },
+    { id: "uren", t: "Hoeveel uren vraagt je school in totaal?", hold: "480 uur" },
+    { id: "plaats", t: "Waar wil je werken?", type: "many", of: ["Thuis", "Op school", "Bij klanten", "Mee op shoots", "In een kantoor"] },
+    { id: "vrij", t: "Wanneer kun je niet?", h: "Examens, vakantie, een andere job.", type: "long" } ] },
+  { name: "Wat je school verwacht", lead: "Hoe meer we hier weten, hoe minder werk je later hebt.", q: [
+    { id: "afgeven", t: "Wat moet je afgeven?", type: "many", of: ["Stageverslag", "Logboek", "Presentatie", "Bedrijfsanalyse", "Marktonderzoek", "Businessplan", "Financieel plan", "Bachelorproef", "Tussentijdse evaluatie", "Weet ik nog niet"], other: 1 },
+    { id: "deadlines", t: "Welke deadlines ken je al?", type: "long", hold: "15 maart: tussentijds verslag\n1 juni: eindpresentatie" },
+    { id: "punten", t: "Waarop krijg je punten?", type: "long", hold: "Resultaten, onderbouwing met cijfers, zelfstandigheid" },
+    { id: "papieren", t: "Wat moeten wij tekenen of invullen?", h: "Een overeenkomst, evaluatie of uren.", type: "long" },
+    { type: "files", id: "bestanden", t: "Heb je een stagegids of andere documenten?", h: "Tot 8 bestanden van elk 15 MB. PDF, Word, PowerPoint, Excel of foto." } ] },
+  { name: "Wat je al deed", lead: "Je deed dit al eens bij Swapfiets. Daar kunnen we op verder bouwen.", q: [
+    { id: "vorigerol", t: "Wat deed je bij Swapfiets?", type: "long", h: "Je rol, je project en hoelang het duurde." },
+    { id: "vorigresultaat", t: "Wat leverde het op?", type: "long", h: "Cijfers zijn welkom, maar deel niets dat vertrouwelijk is.", hold: "Een actie bij studenten bracht 40 nieuwe klanten op" },
+    { id: "goed", t: "Wat werkte goed?", type: "long" }, { id: "anders", t: "Wat zou je nu anders doen?", type: "long" },
+    { id: "andere", t: "Andere ervaring die telt", type: "long", h: "Studentenjobs, eigen projecten, een vereniging." } ] },
+  { name: "Waar je goed in bent", lead: "Wees eerlijk. We stemmen je werk hierop af.", q: [
+    { id: "sterk", t: "Waar ben je goed in?", type: "many", of: SKILLS, other: 1 },
+    { id: "leren", t: "Wat wil je leren?", type: "many", of: SKILLS, other: 1 },
+    { id: "liever", t: "Wat doe je liever niet?", type: "long" },
+    { id: "tools", t: "Met welke programma's werk je?", type: "many", of: ["Excel", "Google Sheets", "PowerPoint", "Canva", "Notion", "ChatGPT of Claude", "LinkedIn", "Instagram", "HubSpot of ander CRM", "Figma"], other: 1 },
+    { id: "nieuwemensen", t: "Hoe vind je het om nieuwe mensen aan te spreken?", type: "one", of: ["Doe ik graag", "Gaat wel", "Spannend, maar ik wil het leren", "Liever niet"] } ] },
+  { name: "Jouw idee", lead: "Noir au Noir maakt films voor mode, restaurants, events en merken. Hoe zou jij het bedrijf laten groeien?", q: [
+    { id: "richtingen", t: "Waar zie jij kansen?", type: "many", of: ["Klinieken", "Modemerken", "Restaurants", "Events", "Tattoostudio's", "Partners die klanten aanbrengen", "Los Angeles", "Vaste maandklanten"], other: 1 },
+    { id: "idee1", t: "Je beste idee", type: "long", h: "Wat zou je doen, voor wie, en waarom zou het werken?" },
+    { id: "idee2", t: "Een tweede idee", type: "long" }, { id: "idee3", t: "Een derde idee", type: "long" },
+    { id: "eersteklant", t: "Hoe zou je de eerste klant vinden?", type: "long" },
+    { id: "eersteweken", t: "Wat zou je in de eerste twee weken doen?", type: "long" },
+    { id: "weten", t: "Wat wil je eerst weten over het bedrijf?", type: "long", h: "Klanten, prijzen, cijfers: vraag maar." } ] },
+  { name: "Je doelen", lead: "Wat moet er na zes maanden veranderd zijn?", q: [
+    { id: "hoofddoel", t: "Wat is jouw hoofddoel?", type: "one", of: ["Nieuwe klanten", "Meer omzet per klant", "Meer bekendheid", "Een nieuwe markt openen", "Een systeem dat blijft werken"] },
+    { id: "klanten", t: "Hoeveel nieuwe klanten vind je haalbaar?", kind: "number", hold: "6", half: 1 }, { id: "gesprekken", t: "Hoeveel gesprekken per week?", kind: "number", hold: "5", half: 1 },
+    { id: "meten", t: "Hoe zou je bewijzen dat het gelukt is?", type: "long" },
+    { id: "budget", t: "Heb je budget nodig, en waarvoor?", type: "long", hold: "€200 voor advertenties om twee ideeën te testen" },
+    { id: "persoonlijk", t: "Wanneer is deze stage voor jou geslaagd?", type: "long" } ] },
+  { name: "Samenwerken", lead: "Daniele zit een tijd in Los Angeles. Daar is het 9 uur vroeger dan in België.", q: [
+    { id: "contact", t: "Hoe vaak wil je overleggen?", type: "one", of: ["Elke dag kort", "Twee keer per week", "Elke week", "Als het nodig is"] },
+    { id: "kanaal", t: "Hoe hoor je ons het liefst?", type: "many", of: ["WhatsApp", "Telefoon", "Videogesprek", "E-mail"] },
+    { id: "moment", t: "Wanneer pas je voor een vast gesprek?", h: "Na 17:00 in België is het ochtend in Los Angeles.", type: "many", of: ["17:00 tot 18:00", "18:00 tot 19:00", "19:00 tot 20:00", "20:00 tot 21:00"] },
+    { id: "zelfstandig", t: "Hoe werk je het best?", type: "one", of: ["Geef mij een doel, ik zoek de weg", "Doel plus een duidelijk plan", "Stap voor stap"] },
+    { id: "nodig", t: "Wat heb je van Daniele nodig?", type: "long" } ] },
+  { name: "Jouw pagina", lead: "Je krijgt een eigen pagina waar je project op staat. Hoe moet die worden?", q: [
+    { id: "paginadelen", t: "Wat moet erop staan?", type: "many", of: ["Wie ik ben", "De opdracht", "Planning", "Doelen en cijfers", "Experimenten", "Weekverslagen", "Klanten die ik volg", "Vragen aan Daniele", "Documenten", "Resultaten voor school"], other: 1 },
+    { id: "lezers", t: "Wie mag de pagina zien?", type: "many", of: ["Alleen ik en Daniele", "Mijn begeleider op school", "Medestudenten", "Mogelijke klanten"] },
+    { id: "gebruik", t: "Waarop ga je de pagina het meest gebruiken?", type: "one", of: ["Gsm", "Laptop", "Allebei"] },
+    { id: "taal", t: "In welke taal?", type: "one", of: ["Nederlands", "Engels", "Allebei"] },
+    { id: "bio", t: "Stel jezelf voor in twee of drie zinnen", type: "long", h: "Deze tekst kan op je pagina komen." },
+    { id: "voorbeelden", t: "Welke websites of apps vind je mooi of handig?", type: "long" },
+    { id: "nietonline", t: "Wat mag zeker niet op de pagina?", type: "long" },
+    { id: "nog", t: "Nog iets dat we moeten weten?", type: "long" } ] }
+];
+
+const STORE = PREVIEW ? "stage-voorbeeld" : "stage-antwoorden";
+const LAST = PARTS.length + 1;          // 0 is the welcome, LAST the overview
+let state = { id: "", at: 0, a: {}, sent: false }, files = [], miss = false;
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch { /* starts empty */ }
+if (!/^[a-z0-9]{16}$/.test(state.id)) state.id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => "abcdefghijklmnopqrstuvwxyz012345"[b % 32]).join("");
+state.at = Math.min(LAST, Math.max(0, state.at | 0));
+
+const $ = (id) => document.getElementById(id), page = $("page");
+const make = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter((k) => k != null)); return n; };
+let timer;
+function keep() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); clearTimeout(timer); $("saved").textContent = "Bewaard"; timer = setTimeout(() => { $("saved").textContent = ""; }, 1500); } catch { $("saved").textContent = ""; }
+}
+const said = (q) => { const v = state.a[q.id]; if (q.type === "files") return files.map((f) => f.name).join(", ");
+  if (q.type === "many") return [...((v && v.on) || []), ((v && v.other) || "").trim()].filter(Boolean).join(", "); return String(v || "").trim(); };
+const wrong = (q) => { const v = said(q); if (q.need && !v) return "Dit hebben we nodig."; if (q.kind === "email" && v && !/^\S+@\S+\.\S+$/.test(v)) return "Kijk dit e-mailadres even na."; return ""; };
+
+function field(q) {
+  const box = make(q.type === "one" || q.type === "many" || q.type === "files" ? "fieldset" : "label", { className: "q" }), label = make(box.tagName === "FIELDSET" ? "legend" : "span", { className: "t" }, q.t);
+  box.append(label); box.id = "q-" + q.id; if (q.h) box.append(make("span", { className: "h" }, q.h));
+  if (q.type === "one" || q.type === "many") {
+    if (q.type === "many") label.append(make("em", {}, "  meer mag"));
+    const row = make("div", { className: "chips" }), many = q.type === "many";
+    if (!many) { row.setAttribute("role", "radiogroup"); row.setAttribute("aria-label", q.t); }
+    const paint = () => [...row.children].forEach((b) => { const on = many ? ((state.a[q.id] || {}).on || []).includes(b.textContent) : state.a[q.id] === b.textContent; b.setAttribute(many ? "aria-pressed" : "aria-checked", on); });
+    for (const o of q.of) { const b = make("button", { type: "button", textContent: o }); if (!many) b.setAttribute("role", "radio");
+      b.onclick = () => { if (many) { const v = state.a[q.id] || (state.a[q.id] = { on: [], other: "" }); v.on = v.on.includes(o) ? v.on.filter((x) => x !== o) : [...v.on, o]; } else state.a[q.id] = state.a[q.id] === o ? "" : o; paint(); keep(); };
+      row.append(b); }
+    paint(); box.append(row);
+    if (q.other) { const i = make("input", { placeholder: "Iets anders", maxLength: 300, value: (state.a[q.id] || {}).other || "" }); i.setAttribute("aria-label", q.t + " Iets anders"); i.oninput = () => { const v = state.a[q.id] || (state.a[q.id] = { on: [], other: "" }); v.other = i.value; keep(); }; box.append(i); }
+  } else if (q.type === "files") box.append(...drop());
+  else {
+    const i = make(q.type === "long" ? "textarea" : "input", { value: state.a[q.id] || "", placeholder: q.hold || "", maxLength: q.type === "long" ? 4000 : 300 });
+    if (q.type !== "long") { i.type = q.type === "date" ? "date" : q.kind || "text"; if (i.type === "number") { i.min = 0; i.inputMode = "numeric"; } }
+    if (q.auto) i.autocomplete = q.auto;
+    i.oninput = () => { state.a[q.id] = i.value; keep(); if (box.classList.contains("miss") && !wrong(q)) { box.classList.remove("miss"); box.querySelector(".err").remove(); i.removeAttribute("aria-invalid"); } };
+    if (q.type !== "long") i.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("next").click(); } };
+    box.append(i);
+    if (miss && wrong(q)) { box.classList.add("miss"); i.setAttribute("aria-invalid", "true"); box.append(make("p", { className: "err" }, wrong(q))); }
+  }
+  return box;
+}
+
+function drop() {
+  const input = make("input", { type: "file", multiple: true, accept: ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" }), list = make("ul", { className: "files" }), note = make("p", { className: "err" });
+  const zone = make("label", { className: "drop" }, input, "Sleep je bestanden hierheen", make("span", {}, "of tik om te kiezen"));
+  const paint = () => list.replaceChildren(...files.map((f) => { const b = make("button", { type: "button", className: "link" }, "Weg"); b.setAttribute("aria-label", f.name + " weghalen"); b.onclick = () => { files = files.filter((x) => x !== f); paint(); }; return make("li", {}, f.name, b); }));
+  const add = (some) => { note.textContent = ""; for (const f of some) {
+    if (!/\.(pdf|docx?|pptx?|xlsx?|jpe?g|png|webp)$/i.test(f.name)) note.textContent = f.name + " is geen soort bestand dat we kunnen openen.";
+    else if (f.size > 15 * 1024 * 1024) note.textContent = f.name + " is groter dan 15 MB.";
+    else if (files.length >= 8) note.textContent = "Tot 8 bestanden. Stuur de rest per mail.";
+    else if (!files.some((x) => x.name === f.name)) files.push(f); } paint(); };
+  input.onchange = () => { add(input.files); input.value = ""; };
+  zone.ondragover = (e) => { e.preventDefault(); zone.classList.add("over"); }; zone.ondragleave = () => zone.classList.remove("over");
+  zone.ondrop = (e) => { e.preventDefault(); zone.classList.remove("over"); add(e.dataTransfer.files); };
+  paint(); return [zone, list, note];
+}
+
+function go(at, focus) { state.at = at; miss = false; keep(); draw(); scrollTo(0, 0); if (focus !== false) page.focus({ preventScroll: true }); }
+
+function draw() {
+  const at = state.at; document.querySelector("nav").hidden = at === 0;
+  $("bar").style.transform = "scaleX(" + at / LAST + ")"; $("where").textContent = at === 0 ? "" : at === LAST ? "Nakijken" : at + " van " + PARTS.length;
+  $("next").textContent = at === LAST ? (state.sent ? "Opnieuw versturen" : "Versturen") : at === LAST - 1 ? "Nakijken" : "Volgende"; $("next").disabled = false;
+  if (at === 0) return welcome(); if (at === LAST) return overview();
+  const p = PARTS[at - 1]; page.replaceChildren(make("h2", {}, p.name), make("p", { className: "lead" }, p.lead));
+  let pair = null; for (const q of p.q) { if (!q.half) { pair = null; page.append(field(q)); continue; } if (!pair || pair.children.length === 2) { pair = make("div", { className: "pair" }); page.append(pair); } pair.append(field(q)); }
+}
+
+function welcome() {
+  const begun = PARTS.some((p) => p.q.some((q) => said(q))), b = make("button", { type: "button", className: "go", textContent: begun ? "Verdergaan" : "Beginnen" }); b.style.marginTop = "2.2rem"; b.onclick = () => go(begun ? LAST : 1);
+  page.replaceChildren(make("h1", {}, "Jouw stage bij Noir au Noir"), make("p", { className: "lead" }, "Je gaat zes maanden meebouwen aan dit bedrijf, met je eigen ideeën. Vertel ons wie je bent en wat je wilt doen. Met je antwoorden maken we jouw projectpagina."),
+    make("p", { className: "tell", innerHTML: "Er zijn 10 korte delen. <strong>Weet je iets niet, sla het over.</strong> Alleen je naam, e-mail en school zijn nodig. Je antwoorden blijven op dit toestel bewaard, dus je kunt later verdergaan." }), b);
+}
+
+function overview() {
+  const list = make("ul", { className: "steps" });
+  PARTS.forEach((p, i) => { const n = p.q.filter((q) => said(q)).length, bad = p.q.some(wrong), b = make("button", { type: "button" }, p.name, make("span", {}, bad ? "Nog nodig" : n + " van " + p.q.length)); b.onclick = () => { go(i + 1); if (bad) { miss = true; draw(); } }; list.append(make("li", {}, b)); });
+  const sure = make("input", { type: "checkbox", id: "sure" }), msg = make("p", { className: "err", id: "msg" }); msg.setAttribute("role", "status");
+  page.replaceChildren(make("h2", {}, "Klopt alles?"), make("p", { className: "lead" }, "Tik op een deel om iets aan te vullen. Open vragen zijn geen probleem."), list,
+    files.length ? make("p", { className: "tell" }, "Gaat mee: " + files.map((f) => f.name).join(", ")) : null,
+    make("label", { className: "sure" }, sure, make("span", {}, "Noir au Noir mag deze antwoorden gebruiken om mijn stage en mijn pagina voor te bereiden. Ik zie de pagina eerst, voor iemand anders ze ziet.")), msg);
+}
+
+/* a connection that hangs must end in a message, not in a dead button */
+async function post(url, options, seconds) {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), seconds * 1000);
+  try { return await fetch(url, { ...options, method: "POST", signal: stop.signal }); } finally { clearTimeout(t); }
+}
+const cleanName = (n) => { const dot = n.lastIndexOf("."), tidy = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^[^A-Za-z0-9]+/, ""); return (tidy(n.slice(0, dot)).slice(0, 90) || "bestand") + n.slice(dot).toLowerCase(); };
+
+async function send() {
+  const msg = $("msg"), first = PARTS.findIndex((p) => p.q.some(wrong));
+  if (first >= 0) { go(first + 1); miss = true; draw(); const m = document.querySelector(".miss"); if (m) { m.scrollIntoView({ block: "center" }); m.querySelector("input,textarea").focus({ preventScroll: true }); } return; }
+  if (!$("sure").checked) { msg.textContent = "Vink eerst aan dat we je antwoorden mogen gebruiken."; $("sure").focus(); return; }
+  $("next").disabled = $("back").disabled = true; msg.textContent = "Versturen...";
+  try {
+    if (!PREVIEW) {
+      const answers = PARTS.flatMap((p) => p.q.map((q) => ({ id: q.id, part: p.name, q: q.t, a: said(q) })));
+      const res = await post(RELAY + "/intake", { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: KEY, id: state.id, answers }) }, 30);
+      if (!res.ok) throw new Error(res.status === 403 ? "link" : String(res.status));
+      state.sent = true; keep();
+      while (files.length) { const f = files[0]; msg.textContent = f.name + " versturen...";
+        const up = await post(RELAY + "/intake/file?" + new URLSearchParams({ key: KEY, id: state.id, name: cleanName(f.name) }), { body: f }, 180); if (!up.ok) throw new Error("file"); files.shift(); }
+    }
+    thanks();
+  } catch (e) {
+    console.error("sending failed:", e);
+    msg.textContent = e.message === "link" ? "Deze link werkt niet meer. Vraag Daniele een nieuwe. Je antwoorden blijven hier bewaard."
+      : state.sent && files.length ? "Je antwoorden zijn verstuurd, maar " + files[0].name + " niet. Probeer opnieuw, of haal het bestand weg in deel 4." : "Dat lukte niet. Je antwoorden blijven hier bewaard. Kijk je internet na en probeer opnieuw.";
+  } finally { $("next").disabled = $("back").disabled = false; }
+}
+
+function thanks() {
+  document.querySelector("nav").hidden = true; $("where").textContent = "";
+  const b = make("button", { type: "button", className: "link", textContent: "Toch nog iets aanpassen" }); b.style.marginTop = "1.6rem"; b.onclick = () => go(LAST);
+  page.replaceChildren(make("h1", {}, "Dank je, we hebben alles"), make("p", { className: "lead" }, PREVIEW ? "Dit is het voorbeeld, dus er is niets verstuurd. In het echt krijgt Daniele nu alles op Telegram." : "Daniele leest je antwoorden en neemt contact met je op. Daarna maken we jouw pagina, en jij ziet die als eerste."), b); page.focus({ preventScroll: true }); scrollTo(0, 0);
+}
+
+$("back").onclick = () => go(state.at - 1);
+$("next").onclick = () => { if (state.at === LAST) return send();
+  const p = PARTS[state.at - 1]; if (p.q.some(wrong)) { miss = true; draw(); const m = document.querySelector(".miss"); m.scrollIntoView({ block: "center" }); m.querySelector("input,textarea").focus({ preventScroll: true }); return; } go(state.at + 1); };
+addEventListener("beforeunload", (e) => { if (files.length) e.preventDefault(); });
+if (!KEY) { page.append(make("h1", {}, "Deze pagina heeft jouw link nodig"), make("p", { className: "lead" }, "Open de volledige link die je van Daniele kreeg. Werkt het niet, vraag hem dan een nieuwe.")); }
+else draw();
+</script>
+</body>
+</html>
