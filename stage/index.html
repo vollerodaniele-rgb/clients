@@ -190,19 +190,35 @@ function field(q) {
   return box;
 }
 
+/* A file is read into memory the moment it is picked. Reading it only when
+   sending fails if it is open in Excel, was saved again or lives in OneDrive,
+   and then the answers arrive without it. */
+let lost = [], reading = [], repaint = () => {};
+function take(f) {
+  const slot = { name: f.name, data: null }; files.push(slot); lost = lost.filter((n) => n !== f.name);
+  const job = f.arrayBuffer().then((b) => { if (!b.byteLength) throw new Error("empty file"); slot.data = b; }).catch((e) => {
+    if (files.includes(slot)) { files = files.filter((x) => x !== slot); lost.push(f.name); report(f.name, "could not be read when picked: " + (e.name || "") + " " + e.message); }
+  }).then(() => { reading = reading.filter((x) => x !== job); repaint(); });
+  reading.push(job);
+}
+const lostText = () => lost.length ? lost.join(", ") + " kon niet gelezen worden. Sluit het bestand als het nog openstaat, zet een kopie op je bureaublad en kies die kopie." : "";
+/* Tells Daniele that a file did not make it. Never in the way of the form. */
+function report(name, why) { if (!PREVIEW) post(RELAY + "/intake/trouble", { body: JSON.stringify({ key: KEY, who: String(state.a.naam || ""), name, why: String(why).trim() }) }, 20).catch(() => {}); }
+
 function drop() {
   const input = make("input", { type: "file", multiple: true, accept: ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp" }), list = make("ul", { className: "files" }), note = make("p", { className: "err" });
   const zone = make("label", { className: "drop" }, input, "Sleep je bestanden hierheen", make("span", {}, "of tik om te kiezen"));
-  const paint = () => list.replaceChildren(...files.map((f) => { const b = make("button", { type: "button", className: "link" }, "Weg"); b.setAttribute("aria-label", f.name + " weghalen"); b.onclick = () => { files = files.filter((x) => x !== f); paint(); }; return make("li", {}, f.name, b); }));
-  const add = (some) => { note.textContent = ""; for (const f of some) {
+  const paint = () => list.replaceChildren(...files.map((f) => { const b = make("button", { type: "button", className: "link" }, "Weg"); b.setAttribute("aria-label", f.name + " weghalen"); b.onclick = () => { files = files.filter((x) => x !== f); paint(); }; return make("li", {}, f.name + (f.data ? "" : " (lezen...)"), b); }));
+  const add = (some) => { note.textContent = ""; lost = []; for (const f of some) {
     if (!/\.(pdf|docx?|pptx?|xlsx?|jpe?g|png|webp)$/i.test(f.name)) note.textContent = f.name + " is geen soort bestand dat we kunnen openen.";
     else if (f.size > 15 * 1024 * 1024) note.textContent = f.name + " is groter dan 15 MB.";
     else if (files.length >= 8) note.textContent = "Tot 8 bestanden. Stuur de rest per mail.";
-    else if (!files.some((x) => x.name === f.name)) files.push(f); } paint(); };
+    else if (!files.some((x) => x.name === f.name)) take(f); } paint(); };
   input.onchange = () => { add(input.files); input.value = ""; };
   zone.ondragover = (e) => { e.preventDefault(); zone.classList.add("over"); }; zone.ondragleave = () => zone.classList.remove("over");
   zone.ondrop = (e) => { e.preventDefault(); zone.classList.remove("over"); add(e.dataTransfer.files); };
-  paint(); return [zone, list, note];
+  repaint = () => { paint(); if (lost.length) note.textContent = lostText(); };
+  repaint(); return [zone, list, note];
 }
 
 function go(at, focus) { state.at = at; miss = false; keep(); draw(); scrollTo(0, 0); if (focus !== false) page.focus({ preventScroll: true }); }
@@ -225,7 +241,7 @@ function welcome() {
 function overview() {
   const list = make("ul", { className: "steps" });
   PARTS.forEach((p, i) => { const n = p.q.filter((q) => said(q)).length, bad = p.q.some(wrong), b = make("button", { type: "button" }, p.name, make("span", {}, bad ? "Nog nodig" : n + " van " + p.q.length)); b.onclick = () => { go(i + 1); if (bad) { miss = true; draw(); } }; list.append(make("li", {}, b)); });
-  const sure = make("input", { type: "checkbox", id: "sure" }), msg = make("p", { className: "err", id: "msg" }); msg.setAttribute("role", "status");
+  const sure = make("input", { type: "checkbox", id: "sure" }), msg = make("p", { className: "err", id: "msg" }); msg.setAttribute("role", "status"); msg.textContent = lostText(); repaint = () => {};
   page.replaceChildren(make("h2", {}, "Klopt alles?"), make("p", { className: "lead" }, "Tik op een deel om iets aan te vullen. Open vragen zijn geen probleem."), list,
     files.length ? make("p", { className: "tell" }, "Gaat mee: " + files.map((f) => f.name).join(", ")) : null,
     make("label", { className: "sure" }, sure, make("span", {}, "Noir au Noir mag deze antwoorden gebruiken om mijn stage en mijn pagina voor te bereiden. Ik zie de pagina eerst, voor iemand anders ze ziet.")), msg);
@@ -245,19 +261,21 @@ async function send() {
   if (!$("sure").checked) { msg.textContent = "Vink eerst aan dat we je antwoorden mogen gebruiken."; $("sure").focus(); return; }
   $("next").disabled = $("back").disabled = true; msg.textContent = "Versturen...";
   try {
+    if (reading.length) { msg.textContent = "Je bestanden worden nog gelezen..."; const before = lost.length; await Promise.all(reading); if (lost.length > before) { draw(); return; } }
     if (!PREVIEW) {
       const answers = PARTS.flatMap((p) => p.q.map((q) => ({ id: q.id, part: p.name, q: q.t, a: said(q) })));
       const res = await post(RELAY + "/intake", { body: JSON.stringify({ key: KEY, id: state.id, answers }) }, 30);
       if (!res.ok) throw new Error(res.status === 403 ? "link" : String(res.status));
       state.sent = true; keep();
       while (files.length) { const f = files[0]; msg.textContent = f.name + " versturen...";
-        const up = await post(RELAY + "/intake/file?" + new URLSearchParams({ key: KEY, id: state.id, name: cleanName(f.name) }), { body: new Blob([f]) }, 180); if (!up.ok) throw new Error("file"); files.shift(); }
+        const up = await post(RELAY + "/intake/file?" + new URLSearchParams({ key: KEY, id: state.id, name: cleanName(f.name) }), { body: new Blob([f.data]) }, 180).catch((e) => ({ ok: false, why: (e.name || "") + " " + e.message }));
+        if (!up.ok) { report(f.name, "could not be sent: " + (up.why || "server said " + up.status)); throw new Error("file"); } files.shift(); }
     }
     thanks();
   } catch (e) {
     console.error("sending failed:", e);
     msg.textContent = e.message === "link" ? "Deze link werkt niet meer. Vraag Daniele een nieuwe. Je antwoorden blijven hier bewaard."
-      : state.sent && files.length ? "Je antwoorden zijn verstuurd, maar " + files[0].name + " niet. Probeer opnieuw, of haal het bestand weg in deel 4." : "Dat lukte niet. Je antwoorden blijven hier bewaard. Kijk je internet na en probeer opnieuw.";
+      : state.sent && files.length ? "Je antwoorden zijn verstuurd, maar " + files[0].name + " niet. Probeer opnieuw, of stuur het Daniele via WhatsApp." : "Dat lukte niet. Je antwoorden blijven hier bewaard. Kijk je internet na en probeer opnieuw.";
   } finally { $("next").disabled = $("back").disabled = false; }
 }
 
